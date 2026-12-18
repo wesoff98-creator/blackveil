@@ -8144,7 +8144,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..ddd8bbe 100644
+index 9f8f097..bc98a62 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -20,6 +20,7 @@ import android.content.SharedPreferences;
@@ -8192,13 +8192,13 @@ index 9f8f097..ddd8bbe 100644
 -            loadTexture(R.drawable.intro_tg_plane, 21);
 +            loadTexture(v -> {
 +                try {
-+                    Bitmap bm = org.telegram.messenger.BlackVeil.getLogo(context);
++                    Bitmap bm = org.telegram.messenger.BlackVeil.getLogo(IntroActivity.this);
 +                    if (bm != null) {
 +                        return bm;
 +                    }
 +                } catch (Throwable ignore) {
 +                }
-+                return BitmapFactory.decodeResource(context.getResources(), R.drawable.intro_tg_plane);
++                return BitmapFactory.decodeResource(IntroActivity.this.getResources(), R.drawable.intro_tg_plane);
 +            }, 21);
              loadTexture(v -> {
                  Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
