@@ -4366,10 +4366,10 @@ index 68ccd88..87a11c7 100644
 +telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
 new file mode 100644
-index 0000000..5e24d71
+index 0000000..01b5ca2
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,101 @@
 +package org.telegram.messenger;
 +
 +import android.content.Context;
@@ -4408,6 +4408,34 @@ index 0000000..5e24d71
 +
 +    /** Treat this client as Premium for client-side gated features (not server limits). */
 +    public static boolean premiumUnlock = true;
++
++    /**
++     * Requests that would tell Telegram (and therefore other people) that this client is
++     * active, reading or typing. Dropped before they leave the device while ghostMode is on.
++     */
++    public static boolean shouldBlockGhostRequest(Object object) {
++        if (!ghostMode || object == null) {
++            return false;
++        }
++        String name = object.getClass().getSimpleName();
++        switch (name) {
++            case "TL_messages_readHistory":
++            case "TL_channels_readHistory":
++            case "TL_messages_readMessageContents":
++            case "TL_channels_readMessageContents":
++            case "TL_messages_setTyping":
++            case "TL_channels_setTyping":
++                return true;
++            case "TL_account_updateStatus":
++                try {
++                    return !((org.telegram.tgnet.TLRPC.TL_account_updateStatus) object).offline;
++                } catch (Throwable ignore) {
++                    return true;
++                }
++            default:
++                return false;
++        }
++    }
 +
 +    private static BitmapDrawable backgroundDrawable;
 +
@@ -4459,6 +4487,20 @@ index 9b56bbf..ac4bc94 100644
          if (isSecuredNow(window)) {
              window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
              AndroidUtilities.logFlagSecure();
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+index fae1442..7128690 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LocaleController.java
+@@ -1492,6 +1492,9 @@ public class LocaleController {
+     // deprecated: String key is no longer necessary
+     @Deprecated
+     public static String getString(String key, @StringRes int res) {
++        if ("AppName".equals(key) || "AppNameBeta".equals(key)) {
++            return "BlackVeil";
++        }
+         return getInstance().getStringInternal(key, res);
+     }
+ 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
 index e7805d3..6fa5bd5 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
@@ -4573,8 +4615,22 @@ index 3abf799..5300ab1 100644
          TLRPC.User user = currentUser;
          if (user == null) {
              return false;
+diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+index 56b762c..079e43d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
++++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
+@@ -421,6 +421,9 @@ public class ConnectionsManager extends BaseController {
+     }
+ 
+     private void sendRequestInternal(TLObject object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
++        if (org.telegram.messenger.BlackVeil.shouldBlockGhostRequest(object)) {
++            return;
++        }
+         if (BuildVars.LOGS_ENABLED) {
+             FileLog.d("send request " + object + " with token = " + requestToken);
+         }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-index 9a79225..9bd4a7b 100644
+index 9a79225..70964a9 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 @@ -76,6 +76,7 @@ import androidx.core.math.MathUtils;
@@ -4616,33 +4672,29 @@ index 9a79225..9bd4a7b 100644
  
          String themesString = themeConfig.getString("themes2", null);
  
-@@ -5430,7 +5431,11 @@ public class Theme {
+@@ -5430,7 +5431,9 @@ public class Theme {
      /** bumped by every theme apply: a background apply that finishes after a newer apply must not overwrite it */
      private static int applyThemeGeneration;
  
 -    private static void applyTheme(ThemeInfo themeInfo, boolean save, boolean removeWallpaperOverride, final boolean nightTheme) {
 +    private static void applyTheme(ThemeInfo themeInfoIn, boolean saveIn, boolean removeWallpaperOverride, final boolean nightTheme) {
-+        // BlackVeil: forceDark. Redirect through final locals so the lambdas below still capture
-+        // effectively-final values; the parameter must not be reassigned here.
 +        final ThemeInfo themeInfo = (BlackVeil.forceDark && currentNightTheme != null && themeInfoIn != currentNightTheme) ? currentNightTheme : themeInfoIn;
 +        final boolean save = themeInfo != themeInfoIn ? false : saveIn;
          if (themeInfo == null) {
              return;
          }
-@@ -5555,7 +5560,11 @@ public class Theme {
+@@ -5555,7 +5558,9 @@ public class Theme {
          }
      }
  
 -    private static void applyThemeInBackground(ThemeInfo themeInfo, boolean save, boolean removeWallpaperOverride, final boolean nightTheme, Runnable onDone) {
 +    private static void applyThemeInBackground(ThemeInfo themeInfoIn, boolean saveIn, boolean removeWallpaperOverride, final boolean nightTheme, Runnable onDone) {
-+        // BlackVeil: forceDark. Redirect through final locals so the lambdas below still capture
-+        // effectively-final values; the parameter must not be reassigned here.
 +        final ThemeInfo themeInfo = (BlackVeil.forceDark && currentNightTheme != null && themeInfoIn != currentNightTheme) ? currentNightTheme : themeInfoIn;
 +        final boolean save = themeInfo != themeInfoIn ? false : saveIn;
          if (themeInfo == null) {
              if (onDone != null) {
                  onDone.run();
-@@ -6224,6 +6233,9 @@ public class Theme {
+@@ -6224,6 +6229,9 @@ public class Theme {
      }
  
      public static ThemeInfo getCurrentTheme() {
@@ -4652,7 +4704,7 @@ index 9a79225..9bd4a7b 100644
          return currentDayTheme != null ? currentDayTheme : defaultTheme;
      }
  
-@@ -6232,6 +6244,9 @@ public class Theme {
+@@ -6232,6 +6240,9 @@ public class Theme {
      }
  
      public static boolean isCurrentThemeNight() {
@@ -4662,8 +4714,58 @@ index 9a79225..9bd4a7b 100644
          return currentTheme == currentNightTheme;
      }
  
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java
+index 7395249..504f29b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ThemeColors.java
+@@ -11,8 +11,8 @@ import java.util.HashMap;
+ 
+ public class ThemeColors {
+ 
+-    public static final int TELEGRAM_COLOR = 0xFF229AF0;        // -14509328
+-    public static final int TELEGRAM_COLOR_TEXT = 0xFF298ACF;   // -14054705
++    public static final int TELEGRAM_COLOR = 0xFFC40000;        // BlackVeil red
++    public static final int TELEGRAM_COLOR_TEXT = 0xFFB00000;   // BlackVeil red
+     public static final int DEFAULT_BLACK_TEXT = 0xFF1A1D21;   // -15065823
+ 
+     private static SparseArray<String> colorKeysMap;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+index 9f8f097..e64d1be 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
+@@ -142,7 +142,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+                 LocaleController.getString(R.string.Page6Title)
+         };
+         messages = new String[]{
+-                LocaleController.getString(R.string.Page1Message),
++                "fast and private.\nNo ads. No tracking. No noise.",
+                 LocaleController.getString(R.string.Page2Message),
+                 LocaleController.getString(R.string.Page3Message),
+                 LocaleController.getString(R.string.Page5Message),
+@@ -156,7 +156,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+     public View createView(Context context) {
+         logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo).mutate();
+         logoDrawable.setBounds(0, dp(8.666f), dp(115), dp(35));
+-        SpannableStringBuilder ssb = new SpannableStringBuilder(LocaleController.getString(R.string.Page1Title));
++        SpannableStringBuilder ssb = new SpannableStringBuilder("BlackVeil");
+         ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+         titles[0] = ssb;
+ 
+@@ -966,6 +966,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+         startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
+         logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
+         fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
++        {
++            android.graphics.drawable.Drawable bvBg = org.telegram.messenger.BlackVeil.getBackground(context);
++            if (bvBg != null) {
++                fragmentView.setBackground(bvBg);
++            }
++        }
+         switchLanguageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+         startMessagingButton.setTextColor(Theme.getColor(Theme.key_featuredStickers_buttonText));
+         startMessagingButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(24), Color.TRANSPARENT, Theme.getColor(Theme.key_featuredStickers_addButtonPressed)));
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 52638cf..1fc8afd 100644
+index 52638cf..6014322 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 @@ -469,6 +469,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
@@ -4680,6 +4782,66 @@ index 52638cf..1fc8afd 100644
          rootAnimatedInsetsListener = new WindowAnimatedInsetsProvider(frameLayout);
          PipCoordinator.getInstance().onActivityCreate(this, createActivityVisibilityController(false));
  
+@@ -476,6 +483,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         themeSwitchImageView.setVisibility(View.GONE);
+ 
+         drawerLayoutContainer = new DrawerLayoutContainer(this);
++        try {
++            actionBarLayout.setBackgroundColor(0);
++            drawerLayoutContainer.setBackgroundColor(0);
++        } catch (Throwable ignore) {
++        }
+         drawerLayoutContainer.setActionBarLayout(actionBarLayout);
+         drawerLayoutContainer.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+             private boolean wasPortrait;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+index 55e4650..e1e74ca 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java
+@@ -8760,6 +8760,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
+ 
+     private void updateColors() {
+         fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
++        {
++            android.graphics.drawable.Drawable bvBg = org.telegram.messenger.BlackVeil.getBackground(fragmentView.getContext());
++            if (bvBg != null) {
++                fragmentView.setBackground(bvBg);
++            }
++        }
+ 
+         backButtonFilterColor = applyColorFilter(backButtonView, Theme.getColor(Theme.key_windowBackgroundWhiteBlackText), backButtonFilterColor, PorterDuff.Mode.SRC_ATOP);
+         backButtonSelectorColor = applySelectorBackground(backButtonView, Theme.getColor(Theme.key_listSelector), backButtonSelectorColor, Theme.RIPPLE_MASK_CIRCLE_20DP);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+index cf5884d..2dd56ac 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
+@@ -17579,11 +17579,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+                 WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR |
+                 WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM |
+                 WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
+-            if (chatActivity != null && chatActivity.getCurrentEncryptedChat() != null ||
++            if (!org.telegram.messenger.BlackVeil.freeScreenshots && (chatActivity != null && chatActivity.getCurrentEncryptedChat() != null ||
+                 avatarsDialogId != 0 && MessagesController.getInstance(currentAccount).isPeerNoForwards(avatarsDialogId) ||
+                 messageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwards(messageObject.getDialogId()) ||
+                 (messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) || messageObject != null && messageObject.hasRevealedExtendedMedia() ||
+-                isPageBlocksNoForwards(pageBlocksAdapter)
++                isPageBlocksNoForwards(pageBlocksAdapter))
+             ) {
+                 windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
+                 AndroidUtilities.logFlagSecure();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
+index ac8b9f2..4847a50 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stories/StoryViewer.java
+@@ -2891,7 +2891,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
+                         fragment.getParentActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                         AndroidUtilities.logFlagSecure();
+                     } else {
+-                        fragment.getParentActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
++                        if (!org.telegram.messenger.BlackVeil.freeScreenshots) fragment.getParentActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                         AndroidUtilities.logFlagSecure();
+                     }
+                 }
 diff --git a/TMessagesProj/src/main/res/drawable-hdpi/intro_tg_plane.webp b/TMessagesProj/src/main/res/drawable-hdpi/intro_tg_plane.webp
 index ecce14bff21e24e3e44559ddf81639269c4cea54..d8e62aad744785a13a8330fce365af94561eb1fd 100644
 GIT binary patch
@@ -5524,6 +5686,132 @@ index a0d11db..da2c189 100644
 +<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
 +    android:src="@drawable/blackveil_wordmark"
 +    android:gravity="fill" />
+diff --git a/TMessagesProj/src/main/res/drawable/tg_splash_320.xml b/TMessagesProj/src/main/res/drawable/tg_splash_320.xml
+index e46e5f6..6d3028f 100644
+--- a/TMessagesProj/src/main/res/drawable/tg_splash_320.xml
++++ b/TMessagesProj/src/main/res/drawable/tg_splash_320.xml
+@@ -1,110 +1,11 @@
+-<animated-vector
+-    xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:aapt="http://schemas.android.com/aapt">
+-    <aapt:attr name="android:drawable">
+-        <vector
+-            android:name="splash"
+-            android:width="320dp"
+-            android:height="320dp"
+-            android:viewportWidth="320"
+-            android:viewportHeight="320">
+-            <group
+-                android:name="scaleme"
+-                android:pivotX="160"
+-                android:pivotY="160"
+-                android:scaleX="1"
+-                android:scaleY="1">
+-                <group android:name="bg">
+-                    <path
+-                        android:name="circle"
+-                        android:pathData="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+-                        android:fillColor="#2aabee"
+-                        android:fillAlpha="0"
+-                        android:strokeWidth="1"/>
+-                </group>
+-                <group
+-                    android:name="fg"
+-                    android:pivotX="160"
+-                    android:pivotY="160"
+-                    android:scaleX="0.5"
+-                    android:scaleY="0.5">
+-                    <clip-path
+-                        android:name="mask"
+-                        android:pathData="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"/>
+-                    <path
+-                        android:name="plane"
+-                        android:pathData="M -14.734 278.944 C 14.418 266.243 33.857 257.87 43.583 253.824 C 71.355 242.273 77.125 240.267 80.886 240.199 C 81.714 240.186 83.563 240.391 84.761 241.363 C 85.773 242.184 86.051 243.293 86.185 244.071 C 86.318 244.85 86.484 246.623 86.352 248.008 C 84.847 263.82 78.335 302.193 75.022 319.903 C 73.62 327.397 70.86 329.91 68.188 330.155 C 62.381 330.69 57.971 326.318 52.347 322.631 C 43.545 316.861 38.573 313.27 30.03 307.64 C 20.157 301.134 26.557 297.558 32.184 291.714 C 33.656 290.184 59.243 266.911 59.738 264.8 C 59.8 264.536 59.858 263.552 59.273 263.032 C 58.688 262.512 57.825 262.69 57.202 262.831 C 56.32 263.032 42.26 272.325 15.022 290.711 C 11.031 293.452 7.416 294.787 4.177 294.717 C 0.607 294.64 -6.261 292.698 -11.367 291.038 C -17.63 289.003 -22.607 287.927 -22.174 284.469 C -21.948 282.669 -19.468 280.827 -14.734 278.944 Z"
+-                        android:fillColor="#ffffff"
+-                        android:fillAlpha="0"
+-                        android:strokeWidth="1"/>
+-                </group>
+-            </group>
+-        </vector>
+-    </aapt:attr>
+-    <target android:name="circle">
+-        <aapt:attr name="android:animation">
+-            <set>
+-                <objectAnimator
+-                    android:propertyName="pathData"
+-                    android:startOffset="200"
+-                    android:duration="300"
+-                    android:valueFrom="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+-                    android:valueTo="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"
+-                    android:valueType="pathType"
+-                    android:interpolator="@android:anim/overshoot_interpolator"/>
+-                <objectAnimator
+-                    android:propertyName="fillAlpha"
+-                    android:startOffset="200"
+-                    android:duration="100"
+-                    android:valueFrom="0"
+-                    android:valueTo="1"
+-                    android:valueType="floatType"
+-                    android:interpolator="@android:interpolator/fast_out_slow_in"/>
+-            </set>
+-        </aapt:attr>
+-    </target>
+-    <target android:name="plane">
+-        <aapt:attr name="android:animation">
+-            <set>
+-                <objectAnimator
+-                    android:propertyName="pathData"
+-                    android:startOffset="200"
+-                    android:duration="300"
+-                    android:valueFrom="M -14.734 278.944 C 14.418 266.243 33.857 257.87 43.583 253.824 C 71.355 242.273 77.125 240.267 80.886 240.199 C 81.714 240.186 83.563 240.391 84.761 241.363 C 85.773 242.184 86.051 243.293 86.185 244.071 C 86.318 244.85 86.484 246.623 86.352 248.008 C 84.847 263.82 78.335 302.193 75.022 319.903 C 73.62 327.397 70.86 329.91 68.188 330.155 C 62.381 330.69 57.971 326.318 52.347 322.631 C 43.545 316.861 38.573 313.27 30.03 307.64 C 20.157 301.134 26.557 297.558 32.184 291.714 C 33.656 290.184 59.243 266.911 59.738 264.8 C 59.8 264.536 59.858 263.552 59.273 263.032 C 58.688 262.512 57.825 262.69 57.202 262.831 C 56.32 263.032 42.26 272.325 15.022 290.711 C 11.031 293.452 7.416 294.787 4.177 294.717 C 0.607 294.64 -6.261 292.698 -11.367 291.038 C -17.63 289.003 -22.607 287.927 -22.174 284.469 C -21.948 282.669 -19.468 280.827 -14.734 278.944 Z"
+-                    android:valueTo="M 105.266 158.944 C 134.418 146.243 153.857 137.87 163.583 133.824 C 191.355 122.273 197.125 120.267 200.886 120.199 C 201.714 120.186 203.563 120.391 204.761 121.363 C 205.773 122.184 206.051 123.293 206.185 124.071 C 206.318 124.85 206.484 126.623 206.352 128.008 C 204.847 143.82 198.335 182.193 195.022 199.903 C 193.62 207.397 190.86 209.91 188.188 210.155 C 182.381 210.69 177.971 206.318 172.347 202.631 C 163.545 196.861 158.573 193.27 150.03 187.64 C 140.157 181.134 146.557 177.558 152.184 171.714 C 153.656 170.184 179.243 146.911 179.738 144.8 C 179.8 144.536 179.858 143.552 179.273 143.032 C 178.688 142.512 177.825 142.69 177.202 142.831 C 176.32 143.032 162.26 152.325 135.022 170.711 C 131.031 173.452 127.416 174.787 124.177 174.717 C 120.607 174.64 113.739 172.698 108.633 171.038 C 102.37 169.003 97.393 167.927 97.826 164.469 C 98.052 162.669 100.532 160.827 105.266 158.944 Z"
+-                    android:valueType="pathType"
+-                    android:interpolator="@android:interpolator/linear_out_slow_in"/>
+-                <objectAnimator
+-                    android:propertyName="fillAlpha"
+-                    android:startOffset="200"
+-                    android:duration="100"
+-                    android:valueFrom="0"
+-                    android:valueTo="1"
+-                    android:valueType="floatType"
+-                    android:interpolator="@android:interpolator/fast_out_slow_in"/>
+-            </set>
+-        </aapt:attr>
+-    </target>
+-    <target android:name="fg">
+-        <aapt:attr name="android:animation">
+-            <set>
+-                <objectAnimator
+-                    android:propertyName="scaleX"
+-                    android:startOffset="200"
+-                    android:duration="300"
+-                    android:valueFrom="0.5"
+-                    android:valueTo="1"
+-                    android:valueType="floatType"
+-                    android:interpolator="@android:anim/overshoot_interpolator"/>
+-                <objectAnimator
+-                    android:propertyName="scaleY"
+-                    android:startOffset="200"
+-                    android:duration="300"
+-                    android:valueFrom="0.5"
+-                    android:valueTo="1"
+-                    android:valueType="floatType"
+-                    android:interpolator="@android:anim/overshoot_interpolator"/>
+-            </set>
+-        </aapt:attr>
+-    </target>
+-</animated-vector>
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="320dp"
++    android:height="320dp"
++    android:viewportWidth="320"
++    android:viewportHeight="320">
++    <path
++        android:fillColor="#C40000"
++        android:fillType="evenOdd"
++        android:pathData="M160,52 L262,252 L58,252 Z M118,252 A42,42 0 1,1 202,252 A42,42 0 1,1 118,252 Z" />
++</vector>
 diff --git a/TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher.png b/TMessagesProj/src/main/res/mipmap-hdpi/ic_launcher.png
 index 82f029a1ab16cc7163d2505cfd9c9b12415c37f7..5fdc9f7dce9919d3e8dbeefaedf8b8d7a7826e8a 100644
 GIT binary patch
@@ -30133,6 +30421,53 @@ index d468344..8ff6e6c 100644
      <string name="LanguageName">Українська</string>
      <string name="English">Англійська</string>
      <string name="LanguageNameInEnglish">Ukrainian</string>
+diff --git a/TMessagesProj/src/main/res/values-v31/styles.xml b/TMessagesProj/src/main/res/values-v31/styles.xml
+index acec6de..afbed47 100644
+--- a/TMessagesProj/src/main/res/values-v31/styles.xml
++++ b/TMessagesProj/src/main/res/values-v31/styles.xml
+@@ -20,11 +20,11 @@
+         <item name="android:windowActionBar">false</item>
+         <item name="android:windowNoTitle">true</item>
+         <item name="android:actionBarStyle">@style/ActionBar.Transparent.TMessages.Start</item>
+-        <item name="android:colorBackground">@android:color/white</item>
+-        <item name="android:windowBackground">@android:color/white</item>
++        <item name="android:colorBackground">#FF000000</item>
++        <item name="android:windowBackground">#FF000000</item>
+         <item name="android:windowContentOverlay">@null</item>
+-        <item name="android:colorPrimaryDark">#426482</item>
+-        <item name="android:colorPrimary">#527da3</item>
++        <item name="android:colorPrimaryDark">#000000</item>
++        <item name="android:colorPrimary">#C40000</item>
+         <item name="android:navigationBarColor">#000000</item>
+         <item name="android:textViewStyle">@style/MyTextViewStyle</item>
+         <item name="android:forceDarkAllowed">false</item>
+@@ -38,14 +38,14 @@
+         <item name="android:windowNoTitle">true</item>
+         <item name="android:windowActionBarOverlay">false</item>
+         <item name="android:windowContentOverlay">@null</item>
+-        <item name="android:colorBackground">@android:color/white</item>
+-        <item name="android:windowBackground">@android:color/white</item>
++        <item name="android:colorBackground">#FF000000</item>
++        <item name="android:windowBackground">#FF000000</item>
+         <item name="android:itemTextAppearance">@style/ActionBar.Transparent.TMessages.Item</item>
+         <item name="android:listViewStyle">@style/Theme.TMessages.ListView</item>
+         <item name="android:listChoiceBackgroundIndicator">@drawable/list_selector_ex</item>
+         <item name="android:actionBarItemBackground">@drawable/bar_selector_style</item>
+         <item name="android:colorPrimaryDark">#33000000</item>
+-        <item name="android:colorPrimary">#527da3</item>
++        <item name="android:colorPrimary">#C40000</item>
+         <item name="android:alertDialogTheme">@style/Theme.TMessages.Dialog.Alert</item>
+         <item name="android:colorControlActivated">#808080</item>
+         <item name="android:textColorHighlight">#60808080</item>
+@@ -71,7 +71,7 @@
+         <item name="android:listViewStyle">@style/Theme.TMessages.ListView</item>
+         <item name="android:actionBarItemBackground">@drawable/bar_selector_style</item>
+         <item name="android:colorPrimaryDark">#33000000</item>
+-        <item name="android:colorPrimary">#527da3</item>
++        <item name="android:colorPrimary">#C40000</item>
+         <item name="android:alertDialogTheme">@style/Theme.TMessages.Dark.Dialog.Alert</item>
+         <item name="android:colorControlActivated">#808080</item>
+         <item name="android:textColorHighlight">#60808080</item>
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
 index da8c1b7..a1e17ab 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
@@ -30164,6 +30499,32 @@ index da8c1b7..a1e17ab 100644
      <string name="Page2Message">**Telegram** delivers messages faster than\nany other application.</string>
      <string name="Page3Message">**Telegram** provides free unlimited cloud storage for chats and media.</string>
      <string name="Page4Message">**Telegram** keeps your messages safe\nfrom hacker attacks.</string>
+diff --git a/TMessagesProj/src/main/res/values/styles.xml b/TMessagesProj/src/main/res/values/styles.xml
+index 2e97ad7..3f58bfb 100644
+--- a/TMessagesProj/src/main/res/values/styles.xml
++++ b/TMessagesProj/src/main/res/values/styles.xml
+@@ -7,8 +7,8 @@
+         <item name="android:windowActionBar">false</item>
+         <item name="android:windowNoTitle">true</item>
+         <item name="android:actionBarStyle">@style/ActionBar.Transparent.TMessages.Start</item>
+-        <item name="android:colorBackground">@android:color/white</item>
+-        <item name="android:windowBackground">@android:color/white</item>
++        <item name="android:colorBackground">#FF000000</item>
++        <item name="android:windowBackground">#FF000000</item>
+         <item name="android:windowContentOverlay">@null</item>
+         <item name="android:textViewStyle">@style/MyTextViewStyle</item>
+     </style>
+@@ -18,8 +18,8 @@
+         <item name="android:windowNoTitle">true</item>
+         <item name="android:windowActionBarOverlay">false</item>
+         <item name="android:windowContentOverlay">@null</item>
+-        <item name="android:colorBackground">@android:color/white</item>
+-        <item name="android:windowBackground">@android:color/white</item>
++        <item name="android:colorBackground">#FF000000</item>
++        <item name="android:windowBackground">#FF000000</item>
+         <item name="android:itemTextAppearance">@style/ActionBar.Transparent.TMessages.Item</item>
+         <item name="android:listViewStyle">@style/Theme.TMessages.ListView</item>
+         <item name="android:listChoiceBackgroundIndicator">@drawable/list_selector_ex</item>
 diff --git a/TMessagesProj_AppStandalone/build.gradle b/TMessagesProj_AppStandalone/build.gradle
 index 1d54701..3f3390f 100644
 --- a/TMessagesProj_AppStandalone/build.gradle
