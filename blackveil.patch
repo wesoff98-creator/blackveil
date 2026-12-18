@@ -8144,7 +8144,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..bdd6846 100644
+index 9f8f097..f583750 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -20,6 +20,7 @@ import android.content.SharedPreferences;
@@ -8217,7 +8217,7 @@ index 9f8f097..bdd6846 100644
          ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
          titles[0] = ssb;
  
-@@ -249,7 +274,17 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -249,7 +274,18 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
          frameContainerView.addView(frameLayout2, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 0, 78, 0, 0));
  
          TextureView textureView = new TextureView(context);
@@ -8228,14 +8228,15 @@ index 9f8f097..bdd6846 100644
 +        bvLogoView.setScaleType(ImageView.ScaleType.FIT_CENTER);
 +        Bitmap bvLogoBmp = org.telegram.messenger.BlackVeil.getLogo(context);
 +        if (bvLogoBmp != null) {
-+            bvLogoView.setImageBitmap(bvLogoBmp);
++            Bitmap bvLogoForView = bvLogoBmp.copy(Bitmap.Config.ARGB_8888, false);
++            bvLogoView.setImageBitmap(bvLogoForView != null ? bvLogoForView : bvLogoBmp);
 +            frameLayout2.addView(bvLogoView, LayoutHelper.createFrame(ICON_WIDTH_DP, ICON_HEIGHT_DP, Gravity.CENTER));
 +        }
 +        applyIntroLogoVisibility(currentViewPagerPage);
          textureView.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
              @Override
              public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height) {
-@@ -314,6 +349,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -314,6 +350,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
              @Override
              public void onPageSelected(int i) {
                  currentViewPagerPage = i;
@@ -8243,7 +8244,7 @@ index 9f8f097..bdd6846 100644
              }
  
              @Override
-@@ -660,13 +696,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -660,13 +697,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
          private long lastDrawFrame;
  
          private final GenericProvider<Void, Bitmap> telegramMaskProvider = v -> {
@@ -8259,7 +8260,7 @@ index 9f8f097..bdd6846 100644
              return bm;
          };
  
-@@ -792,14 +823,27 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -792,14 +824,30 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
              loadTexture(R.drawable.intro_powerful_star, 18);
              loadTexture(R.drawable.intro_private_door, 19);
              loadTexture(R.drawable.intro_private_screw, 20);
@@ -8275,7 +8276,10 @@ index 9f8f097..bdd6846 100644
 +                try {
 +                    Bitmap bm = org.telegram.messenger.BlackVeil.getLogo(bvContext);
 +                    if (bm != null) {
-+                        return bm;
++                        // loadTexture() recycles what it uploads, so hand it a copy and keep
++                        // the cached bitmap alive for the ImageView on page 0.
++                        Bitmap copy = bm.copy(Bitmap.Config.ARGB_8888, false);
++                        return copy != null ? copy : bm;
 +                    }
 +                } catch (Throwable ignore) {
 +                }
@@ -8291,7 +8295,7 @@ index 9f8f097..bdd6846 100644
                  return bm;
              }, 22);
              loadTexture(telegramMaskProvider, 23);
-@@ -966,6 +1010,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -966,6 +1014,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
          startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
          logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
          fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
@@ -8304,7 +8308,7 @@ index 9f8f097..bdd6846 100644
          switchLanguageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
          startMessagingButton.setTextColor(Theme.getColor(Theme.key_featuredStickers_buttonText));
          startMessagingButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(24), Color.TRANSPARENT, Theme.getColor(Theme.key_featuredStickers_addButtonPressed)));
-@@ -981,7 +1031,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -981,7 +1035,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                      eglThread.loadTexture(eglThread.telegramMaskProvider, 23, true);
                      eglThread.updateTelegramTextures();
  
@@ -8313,7 +8317,7 @@ index 9f8f097..bdd6846 100644
                  });
              }
              for (int i = 0; i < viewPager.getChildCount(); i++) {
-@@ -991,7 +1041,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -991,7 +1045,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                  TextView messageTextView = ch.findViewWithTag(pagerMessageTag);
                  messageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
              }
@@ -8322,7 +8326,7 @@ index 9f8f097..bdd6846 100644
      }
  
      private int glTexturesColor;
-@@ -1023,7 +1073,14 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -1023,7 +1077,14 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                  lastLogoColor = logoColor;
                  logoDrawable.setColorFilter(logoColor, PorterDuff.Mode.MULTIPLY);
              }
