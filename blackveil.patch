@@ -4366,10 +4366,10 @@ index 68ccd88..87a11c7 100644
 +telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
 new file mode 100644
-index 0000000..01b5ca2
+index 0000000..8ea3b8e
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,100 @@
 +package org.telegram.messenger;
 +
 +import android.content.Context;
@@ -4417,6 +4417,11 @@ index 0000000..01b5ca2
 +        if (!ghostMode || object == null) {
 +            return false;
 +        }
++        // updateStatus lives in the generated tl package and its simple name is just
++        // "updateStatus", so match the type rather than a string.
++        if (object instanceof org.telegram.tgnet.tl.TL_account.updateStatus) {
++            return !((org.telegram.tgnet.tl.TL_account.updateStatus) object).offline;
++        }
 +        String name = object.getClass().getSimpleName();
 +        switch (name) {
 +            case "TL_messages_readHistory":
@@ -4426,12 +4431,6 @@ index 0000000..01b5ca2
 +            case "TL_messages_setTyping":
 +            case "TL_channels_setTyping":
 +                return true;
-+            case "TL_account_updateStatus":
-+                try {
-+                    return !((org.telegram.tgnet.TLRPC.TL_account_updateStatus) object).offline;
-+                } catch (Throwable ignore) {
-+                    return true;
-+                }
 +            default:
 +                return false;
 +        }
@@ -4730,7 +4729,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..acfdbea 100644
+index 9f8f097..0179b8b 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -142,13 +142,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
@@ -4768,7 +4767,7 @@ index 9f8f097..acfdbea 100644
          logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
          fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
 +        {
-+            android.graphics.drawable.Drawable bvBg = org.telegram.messenger.BlackVeil.getBackground(context);
++            android.graphics.drawable.Drawable bvBg = org.telegram.messenger.BlackVeil.getBackground(fragmentView.getContext());
 +            if (bvBg != null) {
 +                fragmentView.setBackground(bvBg);
 +            }
