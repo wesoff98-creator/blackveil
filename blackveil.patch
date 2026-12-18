@@ -2538,10 +2538,10 @@ literal 0
 HcmV?d00001
 
 diff --git a/TMessagesProj/src/main/assets/darkblue.attheme b/TMessagesProj/src/main/assets/darkblue.attheme
-index 48c24ec..9938e13 100644
+index 48c24ec..6fa583f 100644
 --- a/TMessagesProj/src/main/assets/darkblue.attheme
 +++ b/TMessagesProj/src/main/assets/darkblue.attheme
-@@ -4,226 +4,226 @@ profile_title=-1
+@@ -4,226 +4,223 @@ profile_title=-1
  avatar_actionBarIconBlue=-1
  actionBarWhiteSelector=285212671
  actionBarDefaultSearch=-1
@@ -2584,8 +2584,8 @@ index 48c24ec..9938e13 100644
 +chat_outViaBotNameText=-95092
  chat_botKeyboardButtonText=-1
 -profile_actionPressedBackground=-11756844
+-key_chat_messagePanelVoiceLock=-1
 +profile_actionPressedBackground=-1167055
- key_chat_messagePanelVoiceLock=-1
  chat_secretChatStatusText=-8812137
 -switchTrack=-10652540
 -gift_ribbon=-12492673
@@ -2628,7 +2628,7 @@ index 48c24ec..9938e13 100644
 -statisticChartBackZoomColor=-12145938
 +statisticChartBackZoomColor=-51915
  player_button=-1
- key_sheet_other=1140850687
+-key_sheet_other=1140850687
 -chat_inContactNameText=-8796932
 -chats_menuPhoneCats=-8613724
 -chat_outPreviewLine=-6631937
@@ -2709,15 +2709,15 @@ index 48c24ec..9938e13 100644
 -chat_outInstantSelected=-4268038
 -actionBarDefaultSubmenuSeparator=-14733761
 -chat_outSentCheck=-7878657
+-key_graySectionText=-8549479
+-picker_disabledButton=-11047552
+-groupcreate_spanBackground=-13878194
+-dialogButton=-10177041
 +windowBackgroundWhiteInputFieldActivated=-41378
 +chat_attachGalleryBackground=-48574
 +chat_outInstantSelected=-17991
 +actionBarDefaultSubmenuSeparator=-12118506
 +chat_outSentCheck=-31098
- key_graySectionText=-8549479
--picker_disabledButton=-11047552
--groupcreate_spanBackground=-13878194
--dialogButton=-10177041
 +picker_disabledButton=-7256506
 +groupcreate_spanBackground=-11001567
 +dialogButton=-109484
@@ -2910,7 +2910,7 @@ index 48c24ec..9938e13 100644
  chat_compact_backgroundGradient=0
  chat_compact_glassOutline=0
  chat_compact_glassShadow=0
-@@ -231,8 +231,8 @@ chat_compact_glassHairline=0
+@@ -231,8 +228,8 @@ chat_compact_glassHairline=0
  chat_compact_topicSeparatorText=-1
  chat_compact_inputGlassOutline=0
  chat_compact_buttonGlassOutline=0
@@ -2921,7 +2921,7 @@ index 48c24ec..9938e13 100644
  chat_compact_actionBackground=452984831
  chat_compact_actionText=-1
  chat_compact_actionIcon=-1
-@@ -257,273 +257,274 @@ chat_compact_outTranscribeButton=-1
+@@ -257,273 +254,368 @@ chat_compact_outTranscribeButton=-1
  chat_compact_spokenWord=-1
  chat_compact_outAccent=-1
  chat_compact_outAccentFill=-1
@@ -3049,7 +3049,6 @@ index 48c24ec..9938e13 100644
 -listSelectorSDK21=350681087
 -key_chat_messagePanelVoiceLockBackground=-13548712
 +listSelectorSDK21=352314853
-+key_chat_messagePanelVoiceLockBackground=-10214364
  chat_outFileNameText=-1
 -picker_enabledButton=-9781249
 -inappPlayerBackground=-14602949
@@ -3156,7 +3155,6 @@ index 48c24ec..9938e13 100644
 -chat_outTimeText=-7357217
 -chat_outBubble=-12689014
 +player_actionBarSelector=-10607066
-+key_player_progressCachedBackground=-7126462
 +chat_outTimeText=-1081730
 +chat_outBubble=1304690688
  statisticChartChevronColor=-9012091
@@ -3176,8 +3174,7 @@ index 48c24ec..9938e13 100644
  chats_date=-9207925
  chat_messagePanelText=-1
 -actionBarTabSelector=926307434
-+actionBarTabSelector=930621223
- key_sheet_scrollUp=637534207
+-key_sheet_scrollUp=637534207
 -player_buttonActive=-10177041
 -chat_outContactBackground=-9919529
 -sharedMedia_linkPlaceholder=-14207163
@@ -3190,6 +3187,7 @@ index 48c24ec..9938e13 100644
 -windowBackgroundWhiteLinkSelection=862238205
 -player_background=-14734794
 -inappPlayerClose=1859974399
++actionBarTabSelector=930621223
 +player_buttonActive=-109484
 +chat_outContactBackground=-1224367
 +sharedMedia_linkPlaceholder=-11657955
@@ -3362,12 +3360,109 @@ index 48c24ec..9938e13 100644
 +chat_msgIvButtonDefaultInlineIn=435030281
 +chat_msgIvButtonDefaultInlineInPressed=686688521
 +wallet_out_commentBorder=-13750738
-+
++dialogLinkSelection=871714639
++dialogInputFieldActivated=-126189
++dialogCheckboxSquareBackground=-126189
++dialogRadioBackgroundChecked=-126189
++dialogFloatingButton=-126189
++windowBackgroundWhiteBlueText6=-1695198
++windowBackgroundWhiteBlueButton=-1309692
++switch2TrackChecked=-126189
++contextProgressInner2=-149577
++fastScrollActive=-126189
++avatar_backgroundSaved=-40350
++avatar_background2Saved=-514008
++avatar_backgroundArchivedHidden=-126189
++avatar_backgroundViolet=-94578
++avatar_background2Violet=-962994
++avatar_backgroundCyan=-637113
++avatar_background2Cyan=-1303524
++avatar_backgroundBlue=-108713
++avatar_background2Blue=-1758935
++chats_tabUnreadActiveBackground=-830637
++chats_menuItemCheck=-3324603
++chats_actionPressedBackground=-1425087
++chats_archivePullDownBackgroundActive=-126189
++chat_attachCheckBoxBackground=-126189
++chat_inAudioSeekbarFill=-126189
++chat_outLinkSelectBackground=871714639
++chat_emojiPanelStickerPackSelectorLine=-47546
++chat_emojiPanelStickerSetNameHighlight=-717812
++chat_messagePanelCursor=-1097921
++chat_recordedVoiceBackground=-308919
++chat_recordedVoiceDarkerBackground=-719868
++chat_recordedVoiceProgress=-20047
++chat_emojiPanelNewTrending=-51401
++chat_messagePanelVoiceBackground=-126189
++chat_tagCreator=-1161144
++profile_tabSelectedText=-1301982
++profile_tabSelectedLine=-116423
++key_player_progressCachedBackground=-606530
++location_sendLocationText=-917247
++location_actionActiveIcon=-251093
++featuredStickers_addButton=-126189
++featuredStickers_addButton2=-47546
++featuredStickers_addButtonPressed=-1439736
++featuredStickers_removeButtonText=-1623237
++featuredStickers_unread=-51401
++sharedMedia_photoPlaceholder=-398614
++changephoneinfo_image2=-126189
++login_progressInner=-664099
++login_progressOuter=-1945777
++undo_cancelColor=-31612
++chat_inTextSelectionHighlight=1358253903
++chat_TextSelectionCursor=-54999
++chat_outTextSelectionCursor=-54999
++chat_editMediaButton=-58854
++statisticChartLine_purple=-497560
++statisticChartLine_cyan=-1693399
++color_cyan=-1693399
++voipgroup_checkMenu=-39836
++voipgroup_muteButton3=-43691
++voipgroup_soundButtonActive=2113801742
++voipgroup_soundButtonActiveScrolled=-2097204686
++voipgroup_connectingProgress=-55513
++voipgroup_disabledButtonActiveScrolled=-2097187724
++voipgroup_unmuteButton=-111540
++voipgroup_unmuteButton2=-40607
++voipgroup_actionBarItemsSelector=520075962
++voipgroup_listeningText=-111283
++voipgroup_overlayBlue1=-54485
++voipgroup_overlayBlue2=-1376256
++voipgroup_overlayGreen2=-2752512
++voipgroup_topPanelBlue1=-41892
++voipgroup_topPanelBlue2=-46518
++voipgroup_topPanelGreen2=-4194304
++voipgroup_overlayAlertGradientMuted=-6090479
++voipgroup_overlayAlertGradientMuted2=-8970465
++voipgroup_overlayAlertGradientUnmuted=-6815744
++voipgroup_overlayAlertGradientUnmuted2=-8250854
++voipgroup_mutedByAdminGradient=-43434
++voipgroup_mutedByAdminGradient3=-369572
++voipgroup_overlayAlertMutedByAdmin2=-8052447
++voipgroup_mutedByAdminMuteButton=2147448952
++voipgroup_mutedByAdminMuteButtonDisabled=872380536
++voipgroup_windowBackgroundWhiteInputFieldActivated=-126189
++chat_inReactionButtonBackground=-126189
++premiumGradient1=-109227
++premiumGradient2=-39322
++premiumCoinGradient1=-125932
++premiumCoinGradient2=-40607
++premiumGradientBottomSheet1=-374969
++premiumGradientBottomSheet2=-1345416
++chat_inArticleCodeBackground=-331793
++iv_ab_progress=-126189
++glass_tabSelected=-65536
++glass_tabSelectedText=-2359296
++botKeyboard_button_primary=-126189
++telegram_color_dialogsLogo=-983040
++telegram_color=-126189
++telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/assets/night.attheme b/TMessagesProj/src/main/assets/night.attheme
-index 68ccd88..114c3d4 100644
+index 68ccd88..87a11c7 100644
 --- a/TMessagesProj/src/main/assets/night.attheme
 +++ b/TMessagesProj/src/main/assets/night.attheme
-@@ -1,68 +1,68 @@
+@@ -1,68 +1,66 @@
  actionBarDefaultTitle=-1
  actionBarDefaultIcon=-1
  profile_title=-1
@@ -3409,8 +3504,8 @@ index 68ccd88..114c3d4 100644
 +chat_outViaBotNameText=-21332
  chat_botKeyboardButtonText=-1
 -profile_actionPressedBackground=-8994579
+-key_chat_messagePanelVoiceLock=-1
 +profile_actionPressedBackground=-40093
- key_chat_messagePanelVoiceLock=-1
  chat_secretChatStatusText=1862270975
 -switchTrack=-10461088
 +switchTrack=-13355980
@@ -3446,7 +3541,7 @@ index 68ccd88..114c3d4 100644
 -statisticChartBackZoomColor=-12145938
 +statisticChartBackZoomColor=-51915
  player_button=-1
- key_sheet_other=1140850687
+-key_sheet_other=1140850687
 -chat_inContactNameText=-8796932
 +chat_inContactNameText=-35210
  chats_menuPhoneCats=-8224126
@@ -3465,7 +3560,7 @@ index 68ccd88..114c3d4 100644
  chats_nameMessage_threeLines=-1315861
  chat_adminText=-8552575
  chat_inFileProgress=-1
-@@ -70,113 +70,113 @@ dialogIcon=-7566196
+@@ -70,113 +68,112 @@ dialogIcon=-7566196
  chat_emojiPanelEmptyText=-8553090
  chat_emojiPanelBackspace=-9539985
  chat_replyPanelClose=1694498815
@@ -3527,12 +3622,12 @@ index 68ccd88..114c3d4 100644
  chat_outInstantSelected=-1
 -actionBarDefaultSubmenuSeparator=-14803425
 -chat_outSentCheck=-506859265
-+actionBarDefaultSubmenuSeparator=-16777216
-+chat_outSentCheck=-503330616
- key_graySectionText=-8158332
+-key_graySectionText=-8158332
 -picker_disabledButton=-11047552
 -groupcreate_spanBackground=-13816531
 -dialogButton=-10177041
++actionBarDefaultSubmenuSeparator=-16777216
++chat_outSentCheck=-503330616
 +picker_disabledButton=-7256506
 +groupcreate_spanBackground=-16777216
 +dialogButton=-109484
@@ -3648,7 +3743,7 @@ index 68ccd88..114c3d4 100644
  chat_emojiPanelIcon=-9539985
  chat_topPanelMessage=1694498815
  statisticChartSignatureAlpha=-1946157057
-@@ -184,55 +184,55 @@ chat_emojiSearchIcon=-9211020
+@@ -184,55 +181,55 @@ chat_emojiSearchIcon=-9211020
  chat_emojiPanelTrendingDescription=-8553090
  calls_callReceivedGreenIcon=-12001930
  chats_pinnedOverlay=201326591
@@ -3734,7 +3829,7 @@ index 68ccd88..114c3d4 100644
  chat_compact_backgroundGradient=0
  chat_compact_glassOutline=0
  chat_compact_glassShadow=0
-@@ -240,8 +240,8 @@ chat_compact_glassHairline=0
+@@ -240,8 +237,8 @@ chat_compact_glassHairline=0
  chat_compact_topicSeparatorText=-1
  chat_compact_inputGlassOutline=0
  chat_compact_buttonGlassOutline=0
@@ -3745,7 +3840,7 @@ index 68ccd88..114c3d4 100644
  chat_compact_actionBackground=452984831
  chat_compact_actionText=-1
  chat_compact_actionIcon=-1
-@@ -266,181 +266,181 @@ chat_compact_outTranscribeButton=-1
+@@ -266,181 +263,177 @@ chat_compact_outTranscribeButton=-1
  chat_compact_spokenWord=-1
  chat_compact_outAccent=-1
  chat_compact_outAccentFill=-1
@@ -3819,14 +3914,14 @@ index 68ccd88..114c3d4 100644
  chat_outContactIcon=-1
  chat_inFileInfoText=-9013641
 -avatar_subtitleInProfileBlue=2029911551
-+avatar_subtitleInProfileBlue=2030042621
- key_chat_messagePanelVoiceLockShadow=0
+-key_chat_messagePanelVoiceLockShadow=0
 -chat_inPreviewLine=-8796932
 -profile_creatorIcon=-10177041
 -profile_actionBackground=-11560229
 -chats_sentCheck=-12145165
 -statisticChartInactivePickerChart=-667862461
 -chats_unreadCounterMuted=-12237499
++avatar_subtitleInProfileBlue=2030042621
 +chat_inPreviewLine=-35210
 +profile_creatorIcon=-109484
 +profile_actionBackground=-707532
@@ -3872,7 +3967,6 @@ index 68ccd88..114c3d4 100644
  profile_verifiedCheck=-1
  listSelectorSDK21=234881023
 -key_chat_messagePanelVoiceLockBackground=-14606046
-+key_chat_messagePanelVoiceLockBackground=-16777216
  chat_outFileNameText=-1
 -picker_enabledButton=-9781249
 -inappPlayerBackground=-15066597
@@ -3977,7 +4071,6 @@ index 68ccd88..114c3d4 100644
 -chat_outTimeText=-7023626
 -chat_outBubble=-13210449
 +player_actionBarSelector=-16777216
-+key_player_progressCachedBackground=-13750738
 +chat_outTimeText=-95349
 +chat_outBubble=1304690688
  statisticChartChevronColor=-9012091
@@ -3997,8 +4090,7 @@ index 68ccd88..114c3d4 100644
  chats_date=-8882056
  chat_messagePanelText=-1
 -actionBarTabSelector=827876202
-+actionBarTabSelector=825570613
- key_sheet_scrollUp=637534207
+-key_sheet_scrollUp=637534207
 -player_buttonActive=-10177041
 -undo_cancelColor=-9652225
 -chat_outContactBackground=-9919529
@@ -4008,6 +4100,7 @@ index 68ccd88..114c3d4 100644
 -windowBackgroundWhiteBlueText2=-12935187
 -windowBackgroundWhiteBlueText5=-10177041
 -windowBackgroundWhiteBlueText4=-10177041
++actionBarTabSelector=825570613
 +player_buttonActive=-109484
 +undo_cancelColor=-37780
 +chat_outContactBackground=-1224367
@@ -4028,7 +4121,7 @@ index 68ccd88..114c3d4 100644
  inappPlayerClose=1862270975
  chat_outMediaIcon=-1
  chats_message_threeLines=-8224126
-@@ -448,102 +448,102 @@ player_actionBarSubtitle=1694498815
+@@ -448,102 +441,190 @@ player_actionBarSubtitle=1694498815
  chat_outAudioCacheSeekbar=-1
  chat_attachContactBackground=-2183099
  chats_sentClock=-9539986
@@ -4183,12 +4276,100 @@ index 68ccd88..114c3d4 100644
 +chat_msgIvButtonDefaultInlineIn=435030281
 +chat_msgIvButtonDefaultInlineInPressed=686688521
 +wallet_out_commentBorder=-13750738
++dialogLinkSelection=871714639
++dialogInputFieldActivated=-126189
++dialogCheckboxSquareBackground=-126189
++dialogRadioBackgroundChecked=-126189
++dialogFloatingButton=-126189
++windowBackgroundWhiteBlueText6=-1695198
++windowBackgroundWhiteBlueButton=-1309692
++windowBackgroundWhiteBlueIcon=-188898
++switch2TrackChecked=-126189
++contextProgressInner2=-149577
++avatar_backgroundViolet=-94578
++avatar_background2Violet=-962994
++avatar_backgroundCyan=-637113
++avatar_background2Cyan=-1303524
++avatar_backgroundBlue=-108713
++avatar_background2Blue=-1758935
++chats_tabUnreadActiveBackground=-830637
++chats_menuItemCheck=-3324603
++chats_archivePullDownBackgroundActive=-126189
++chat_attachCheckBoxBackground=-126189
++chat_inAudioSeekbarFill=-126189
++chat_outLinkSelectBackground=871714639
++chat_emojiPanelStickerSetNameHighlight=-717812
++chat_messagePanelCursor=-1097921
++chat_recordedVoiceDarkerBackground=-719868
++chat_recordedVoiceProgress=-20047
++chat_emojiPanelNewTrending=-51401
++chat_tagCreator=-1161144
++profile_tabSelectedText=-1301982
++profile_tabSelectedLine=-116423
++key_player_progressCachedBackground=-606530
++location_sendLocationText=-917247
++location_actionActiveIcon=-251093
++featuredStickers_addButton=-126189
++featuredStickers_addButton2=-47546
++featuredStickers_addButtonPressed=-1439736
++featuredStickers_removeButtonText=-1623237
++featuredStickers_unread=-51401
++sharedMedia_photoPlaceholder=-398614
++changephoneinfo_image2=-126189
++login_progressInner=-664099
++login_progressOuter=-1945777
++chat_outTextSelectionCursor=-54999
++chat_editMediaButton=-58854
++statisticChartLine_purple=-497560
++statisticChartLine_cyan=-1693399
++color_cyan=-1693399
++voipgroup_checkMenu=-39836
++voipgroup_muteButton3=-43691
++voipgroup_soundButtonActive=2113801742
++voipgroup_soundButtonActiveScrolled=-2097204686
++voipgroup_connectingProgress=-55513
++voipgroup_disabledButtonActiveScrolled=-2097187724
++voipgroup_unmuteButton=-111540
++voipgroup_unmuteButton2=-40607
++voipgroup_actionBarItemsSelector=520075962
++voipgroup_listeningText=-111283
++voipgroup_overlayBlue1=-54485
++voipgroup_overlayBlue2=-1376256
++voipgroup_overlayGreen2=-2752512
++voipgroup_topPanelBlue1=-41892
++voipgroup_topPanelBlue2=-46518
++voipgroup_topPanelGreen2=-4194304
++voipgroup_overlayAlertGradientMuted=-6090479
++voipgroup_overlayAlertGradientMuted2=-8970465
++voipgroup_overlayAlertGradientUnmuted=-6815744
++voipgroup_overlayAlertGradientUnmuted2=-8250854
++voipgroup_mutedByAdminGradient=-43434
++voipgroup_mutedByAdminGradient3=-369572
++voipgroup_overlayAlertMutedByAdmin2=-8052447
++voipgroup_mutedByAdminMuteButton=2147448952
++voipgroup_mutedByAdminMuteButtonDisabled=872380536
++voipgroup_windowBackgroundWhiteInputFieldActivated=-126189
++chat_inReactionButtonBackground=-126189
++premiumGradient1=-109227
++premiumGradient2=-39322
++premiumCoinGradient1=-125932
++premiumCoinGradient2=-40607
++premiumGradientBottomSheet1=-374969
++premiumGradientBottomSheet2=-1345416
++chat_inArticleCodeBackground=-331793
++iv_ab_progress=-126189
++glass_tabSelected=-65536
++glass_tabSelectedText=-2359296
++botKeyboard_button_primary=-126189
++telegram_color_dialogsLogo=-983040
++telegram_color=-126189
++telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
 new file mode 100644
-index 0000000..be4221a
+index 0000000..736b2dc
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,20 @@
 +package org.telegram.messenger;
 +
 +/**
@@ -4205,6 +4386,9 @@ index 0000000..be4221a
 +
 +    /** Do not request or render sponsored messages. */
 +    public static boolean noSponsored = true;
++
++    /** Treat this client as Premium for client-side gated features (not server limits). */
++    public static boolean premiumUnlock = true;
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 5e8a3a7..f194d09 100644
@@ -4291,7 +4475,7 @@ index 5e8a3a7..f194d09 100644
          if (info != null && (info.loading || Math.abs(SystemClock.elapsedRealtime() - info.loadTime) <= 5 * 60 * 1000)) {
              return info;
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
-index 3abf799..917abc6 100644
+index 3abf799..cffb10f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/UserConfig.java
 @@ -26,7 +26,7 @@ public class UserConfig extends BaseController {
@@ -4303,6 +4487,16 @@ index 3abf799..917abc6 100644
  
      private final Object sync = new Object();
      private volatile boolean configLoaded;
+@@ -573,6 +573,9 @@ public class UserConfig extends BaseController {
+     }
+ 
+     public boolean isPremium() {
++        if (BlackVeil.premiumUnlock) {
++            return true;
++        }
+         TLRPC.User user = currentUser;
+         if (user == null) {
+             return false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 index 9a79225..56defc7 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
@@ -4358,6 +4552,222 @@ index 52638cf..1515933 100644
          rootAnimatedInsetsListener = new WindowAnimatedInsetsProvider(frameLayout);
          PipCoordinator.getInstance().onActivityCreate(this, createActivityVisibilityController(false));
  
+diff --git a/TMessagesProj/src/main/res/drawable-hdpi/intro_tg_plane.webp b/TMessagesProj/src/main/res/drawable-hdpi/intro_tg_plane.webp
+index ecce14bff21e24e3e44559ddf81639269c4cea54..d8e62aad744785a13a8330fce365af94561eb1fd 100644
+GIT binary patch
+literal 1386
+zcmV-w1(o_zNk&Fu1pok7MM6+kP&iCh1pojqdVm`c2c@8G8_E1h-_!1n!u-!afut?|
+zwySO1hDqBB@4(i8PB`}90gOb0QkaLJMChWjmk9t~3J?JTcrM{Fhjkt_7cV)Cq{U&u
+zTq+MlaSh`q0laP7Y}&SMTW>_9X4~ktZQHhO+qQdeOcC+^*WP=rIi;LS?|qC<5&fS4
+z{QsoPFu^R}II~1ne7Hk&HWl2$M_@BaW%KXVj}n_jhDW)duV5CL9O;qHGhs6buh8lF
+zK{1&%hBN3SotLA`7*Tsa{}l1f3YFPXa2cI{uDlgxrid>6I^!=ge%+`#OA2mb<zH7m
+z1e+nM8-I)ZoAi3P*z7Po#LB;SzKq#na(MNe1D$8UW(HoSb58l5=!`I&LFe3^7o*Gs
+zQF}k<6ZzE=m03`537zwG-VB=oqD#KYm{-Ox>qV!}a5J6rcRm1{Jk|BTL=KQq4-uU@
+z!vk~<>3kkGafU-{<REmO0-L%Q=^W}E=%g7=r*mlMg(y>|@@|93FBYpzSHZ<}4)44H
+zWwJz<e3j84;-@vDQ)RfB&X$$;!X`>(!!MCdG7jt#ohHNmtZeIi1~y45ha8M-M9<@4
+zQ)GCa&Src=rpRy#o$a0H!KO#?P8X4%EmWDBf(z;F(RnS(#E35WGNX&gA6KbPOTmqF
+z_E~u+Y*JL#{v6p!#-44WQ)0NEmAzIz37Zg=Lk>oE!{D*7=`cJ`XTQ$ZC&X|vojp6x
+zflbGoz2!$mWf}|@(Al^1O4uZbF8(5;vxx6js!Tz_4RrSIyaP4?Dr<g<=q_W=R?+bp
+z?qy~Fm5;$jr?Trn<OnkSNU^aQo}qJ$&Q~xt!%68Jr}IqM*xux5@`Iu>Cc_1Ej@5ZN
+z%7{c4ex5O!$ZwXajHlpQI>%di3(9CzSO1tXqKw}*s*c5Q7c0kH`4DU*D%<x(jw-z#
+z4jYHzDLTjPe0d~><LMl`^K{rK<c%rFcST2FIFHWpJ1<7*PITdC850os)e@E73a+Jd
+z3Y|B@I#XT!W5y(8{IWr`FT-7|oW{!gVO^<g+Y>nv83zv$?aA;YE2q-=Jgg(bu?$Y9
+z^AuQ5uhS>x9cVX(bLpH?=Y=Sph%WdfqmRt&Bl3&IDt#1OO=t7;>OnHRdNiZ+29z#D
+zSACz+C_Om$sM#pur!}HI817_c({z$QymZ@zCm*u=kQ2|p`Pr{Y)@;Jcdtn`@Y}*sr
+z#L3^EIBPZLy6n^ke<Zz0#(|xp?F>({vSB)Zzk3@1EyYyTN-+TIZvBCg4d{Fd*357m
+zgAIdxZWmxCn5&opn;s^k0iDOg+Py|^5Ik@dP!#i*0-XOdy~!KW%5XNF!#lq{0j3yM
+z3U+_YIvkzn!J3Gck6Q%4I}{5r`~s~1m_A(OXNy!?7_Ovq@W>wyLqW@e^`9~ZW92m{
+z4MbOd7cp3Ro`!<91&90|IauWPt5k+F+(GBy&YQ3RtqU%q55~$nVS}k`-4i*O^DPu<
+zhJvT*gJta5COVYiaaIl<c?=BgRkr+*ITS0OgbidkI)j5dpM#;tf_qs9WAHfGP_NR5
+z3mzwZsBGDrIhgacfedHUIk@v}DEc%!%{myJXTt^%Eg!e2ydI^KBInUtd|XuKXSkfs
+z!87v+XeWZTzcUA;^GevfM3;XPF<kJ=1&~glc!NG%#CI!I=2LJxD~ET!07I_@_puH~
+z=N+(lsBHctvO(oNC>>qbBxBEJ(YYBOiv6|WzIt6(=hgkS;r@6CHYdX=Y<)#XhBMgu
+s6xdu8$6a>GWi2ncY$voE!G_B&y{zRWmmLS4%Z%63TDp?bTIcgWawnOlMgRZ+
+
+literal 650
+zcmV;50(JdTNk&G30ssJ4MM6+kP&iC>0ssIndVm`c5=jo2MuPO^{{MxZwJOG(W<`k<
+zP!#yl|C#;~Lb8<)@F70Nk%aL~A~}peVu&CIk|eba>vdQi${fcbf8c}q%?onN$hlWu
+z+hCEo@{#{{kl!^{<dL_0>u0!@l$-T{FtgBQ>jh-YU0`EBJ?kwlzkSquTm$wd%RH+F
+z;dYvmnQB|kDg-8_la?(IHlckM3c=WhaY(v0423LJx3mh3!*omIA%}R~Hr&ZPQ976u
+z>sEuh^YAP^Ed6zBBH7m+F|;o3buaHeBkQ7G_u1dB$w-ty+?Mj2yBK?$gkI}uOyeW#
+zqU|4Y{%~PpWL*kg3#I~C$=N^Tgs=`a$b+fg7}h0pm$DPZYFtl@RAH=%S~pS!GB6zz
+zRt2&W5dtWw?E#2I$JY&3e@fkeaGof%ie~vxu%)QB9L<2xvkI;%uwLI<x@sS_fN<X^
+z1@#>jYRatAR{N?Awp?G`z-Hl(OObq=UfroT*t+-tek!u|<8NiP=h7VU>;+Z_iSM-L
+zQdC=Jsb>>_f$j?iLpDK1HZ;`sV96%<SpapQVGv~MWX?jWed&hu^X5ypiKOnZV?SQ<
+zIJ1!?7<Ozw`JL&K_1$Q44C(ir{TjFU(`7hXN<}+$&T6>zspYIFN@|rukqR!Y;&$s)
+z$yhF%!_rpG_aV2z36GsxH4VSKSzgD|tiw=DW^qPuUlsRFBrg1n9<^v|qTT}>pU{ce
+znpVX{`b@+{)g*<SK+PMIiV1SxydtEgS+TisW89Kk9ChFH;+Umbakd5A81SK1#nV=B
+kOg+X3NaCfb2XxP?PeWqDm$OBTk2Gd*G9uD{wf`NW0ow#X_5c6?
+
+diff --git a/TMessagesProj/src/main/res/drawable-mdpi/intro_tg_plane.webp b/TMessagesProj/src/main/res/drawable-mdpi/intro_tg_plane.webp
+index 733cc3242587cdc647e5cda36717041df43f7ac0..05dd4e28c1b88d07f1f52e24119754edf2d93fc0 100644
+GIT binary patch
+literal 900
+zcmV-~1AF{ZNk&F|0{{S5MM6+kP&iC*0{{RoQ9u$97o?zV8^-)e?{ysJfBq4)ZQIzB
+zY`Y@2Z5!k?I_PiU)qr0R!0Up50T87EK>z_l3knVZ2q1(3SOBpwxEKsRzy}b4BO(mI
+z+&u&!2DkRXt|)>)h$6~SF3H|YH-NNTd(%de<P767Gcz+Y?+!CF^UP8k+xqEATiZ&`
+z?$?O^LvSNWkyN1A-C>BC>w5zHR}$&p_nGj(vAlg$&@~P!XMMEDm-AH$`q@q)<*F~S
+z)_fnLJk34H+SuiK!n{NT_gQoD?M-ebBh@ck!)(pYUZlKCf0HoDn7`%(guAwlWlm8%
+zf|L(_<(NxSb8jv{c%+!Hye@#s1ACL{6=DJ?2Yn&!N_97T5KL4KV;5@)vzF>!+LiGt
+zV<6QpSyMTT*=i-qmako8j`<U)%%yULHGd8v<v=Re<Ze(|OXX8%L1inISB#*_Rw}=`
+z4JsE>Rn}{viZDZ|eDMULOr)w^Or`S0dNW}beC1E(nBQkGnXq-s82_;5_d$8R6nsvl
+z3PFcB2oD#G4GA{p6ewx-B-4XJ^B^eUK5vr_t?RO-V2lM~E+UldyJ?5lBT!jL6*%*1
+zBVi^|g>B(2L>WmHqSvqeNTO27pbeC$R5B<YM<pzk#7YK0$w?(wS0qZ|2up^YQH0^V
+zowg(%Kol%h^@25$Au(`?;JGX%1};P`8?r1Jxa=VcoBlDCN*dpTKzQhHDwQ<iW2i#d
+z?LFNZt&R0YUjP)G^=uQDFB@ymx&TU6s*=aw`t0D)^cpi;?G+P1qEcz*nKx&eAjyUk
+zFGf>8eRl00L~>FkJ2H8v<iN{r%`1b<#zU{AL@z0+Ec3f6fU;L3QiK3c3v4{_3L+t?
+zEdRO*u3J(OoLfuFJ#ax1k;>}AMW}M0#ws|rX`L1GXHX(iX?~dOH-JZ7wa%4UQ#g#|
+zW~ZB)yVLfo53Jq$*yDtP)9jwf{@RD+`>3s3asQ<4Syw3-_8HWD@qdU%@RH-ufs2A$
+ztliYdkOKaa_{lbG;DS^&?>>EorvODqSjH~YRMIPgC#>0HBpdSPitq);9y|IBqH<#6
+zYOxTz@^Ab&BothW-8)(+t~O#B6#QVXyb<zFAUMfh`2$obq3&B-Te~yc+K+_%a|K~{
+ayGORQeX9e6{HBV$GVn0bZ%-BcGZO%LG^E}D
+
+literal 512
+zcmV+b0{{I|Nk&Ha0RRA3MM6+kP&iEM0RR9mQ9u$91>8oG97!&p|4JOcuIhOz&Gm3I
+z2EaDZy~a?CVT_>=bqPl(%5WF~$TJQkNsSw}NX1)1@_{(?gv;MQ3~=xO5I`R!C=3=x
+z9>C(9Vh_T|D~|Y!3qZ(Q0Q=+7SmYDH6UKj*L&hI+fdU|82+Wq?fyf-_C7;KSB*0zq
+z0vO4F+VFxD@PZfQz~7x4gpmfo=G^#^5`gWwVR*6)cISox92E3f@K)!>-aQ@%>d%G3
+zKy&YWdadAKu0^lHKD`5AGS}KBf}Vp0Fq$iyJMwkZToE9O85#Sm&4`DGMUVoE1N0&u
+z&Lc!NSRAkx@lXJaq-?6tC?mw|i(==_+>SvY>h%p`JMjq(AqDnTlSjt96A&q|Gfm<X
+zrog`2BTy;10jXe7Q;p&iZsx2o`mGzn;S+xdZxP#51nkrkFy_4@A}KJV0(r(Je$z=s
+zC^QJYjoY^n7HTgQ;bK7iFoHnf?NL*0ry|t7Gni>=86wsLieOx%BABjVJA&60s3WNJ
+zexP>2k8~{0GXwf<3AAIG?lmwL+>Lez4HdeR4KlYpj0E@kP%yJRjYO}Wg<!{)tH8kH
+zwsDu7?)`0YG;*Ju1m(j>_>dDTT>Kxe&mtkzIj4Ro0DjWlO)x2`01$)vJDvPq{r~{3
+CQ0ck=
+
+diff --git a/TMessagesProj/src/main/res/drawable-xhdpi/intro_tg_plane.webp b/TMessagesProj/src/main/res/drawable-xhdpi/intro_tg_plane.webp
+index 94e92b5b4494fd810ef0df24529de0efe019000c..9bc364d09e1023fddedc2ee6d5c58fb506fea98b 100644
+GIT binary patch
+literal 1520
+zcmV<M1rPdCNk&HK1pok7MM6+kP&iE61pojqqrfB(&!nJj8_E1h-_w@E{Lepuq%Hoo
+zD{R}g>E31Dz|Mfq5I~rhMiE935TO+n2_Xm}Kp^V~f_E<ll$TJXX>o)j0N^_pHU7`V
+z_h-*r#tp6jpE0H%&cxfH1JD)#$dDKnI=1cPjM%nq+d9WKPcz;1ySuZP>gql|MD!nm
+z+eVJ0>KgbKX=XNYQ{MyNf42i0hq6};%Qge&?r-Yx__u*Xc`FBNMfPSckOsaE{`YZ6
+zc{_fO6s4TZS`d!?%?I%^12|`SLJE;mu4k+mW;9MA&7PO9X1Fe8vwV2agD_XiyyjAk
+zwcv8a#)Hr}T#eTQ2{Xk;BU?rxdw{dWMr#HC+gPMbu_4kfP5@_$jdoQ9BtvYp&lW)P
+z#73u{3!EV~I##&n2s6Y+=U5G#CpOxj*uUyem>o8{iQT}NVnd`YAfu7;as2M~*&dMN
+z*$BeXO*Xn4K1>JBMINuR(cRJ4GEofEn<whN=j5Rou1Q&^?l%C*!7``0)ajKO2qbsE
+zUU~nrA7T2ry4}+48g_t7KKsA&zFr0Y>nNlwuu(UT0%w7Zx=~I=&IB9vF60Vu`fO<Q
+zEa1f1P^oaI0Z1m;s0)Zom<_G+;bmXK46spu4cowFfQ|ZV_&Aa%VK(&QFmS?bs6|;!
+zK~9<ttqZvXoGKf-Jrg)dHk2#eX2K-d(2nKcl4e5-kQWU=5@tgckc8RL1tdW>^p8FS
+zoE#f5qL>Vv7#nfoJaAfU#OiN>6JjG?{fv|n8}WK6xCGhI2jp2F!erQp8C!r8V<XNQ
+zJ`6`njE!i3B*I4AC?+8#!A9&j3!DNQ@%t-a^K4kCAA#(%VWAg;ONNb@fIMjcVmDVd
+z7aOt3Y#{Y}>Aj5#{@qZkYjCimu?i!jkORO**%<X}lMO5Jr%^x{j<(M{0m3-7Y^0_B
+z64+v1ky1?6cLs}LR&%k{i_A5$yAzC+5083V1H@I?uofG@nPkIQ__u?R46|VekbS_0
+z*{}o19}|!avSIJ&Gr-o^FxlY?V54jp0|eO?8&-Qhut_$o0rIdXp&>Tx#(Hpu*svRK
+z1`(NK!y+JifsL?XxvDd|%&=kk=##)U*s$K80$X6ieBDI0#D-}=46$JtkY0pF*s#5Z
+zb>O12VL95*=!(on8nFjBQ*4NIn$eXhHagDe$`l)&XLKdPM(|}(8A?}b7c;sNU?Y@;
+z@30+38I*e-uyr<k<pJ~Y&c$Q9w{PEh<lL=yl^xc4!fZD+*EAd6i~Mn8>(?Wo%^33e
+zhReT-gi<rsf{Vh2=3jR<PN?29U1e17Eo0XF(A+9rK+LjHh<v}m0ia{-a37_{CC$7d
+zQs~8QV54jVFOL^DuT1J{>m35jzAeG40WuoNBpY62e}6#6?stHo=XT%CBdW%XE{kjw
+z@@^r3t9v!WH&4~B=rA4F9vg++n+UG<0}LGuztOQR%;;j6skYo03Qp&N-{-Vi&rxe6
+zz8y-XH$Z)~c7*^=wQmbEx*ROmNiPou>)j=Ydfkvxr&j|jW#1RUtBCP_yyhc|V9-<1
+z*_l`U33YOt*8O3=u9*y<{8<JwfDn!R=yi7Dpf>9cHc6=ih{}vEhQli9!}Gq{sw3l1
+zDqX6~=wh5wl)>gVcnqIa9$pq^bTM2~x|V+d0?_ZXO1pFgSc46#uhxNan%A4rWq}PZ
+z4;V4Vn{c?Q6XA|yG{8n78{>TF;&6eKYBRdxvk~Oav2lK3h0yPfv_22ipPFlcjhjHx
+z{|Sl0)ZEx?NFkeJeZJ;!N$Ww4skw345b^PTCqgj3tR7UEnj4o53G(YOK!7+$^k}}K
+zQ3Ip~8%lW>03lMS?OG`pfup|amr^do``p~YK`CO+=t81f4K{+t_%j><7q7O3B4~^T
+zAh(FHn_Qvxp-m~fV%93fom<gGAP#upz5RJi4wgxw_QBAL0oX<Kojg%*43772L=pNc
+W?%d?Qkn2H;1LJ-TuQ=ep?*RaT=-;UT
+
+literal 890
+zcmV-=1BLujNk&F;0{{S5MM6+kP&iCx0{{RoqrfB(1thnPBuQWH|6d67ni=7U+YIJ<
+zxDf(Cn-c^P$vDn2lYs;hN)SPmY_)D9a{IUzbgbF}Nk|{?`2GJNAO;@;u2wKu2ti+h
+z;Fcl){O7fAf?zh%e=<J>+=js+=!xJ~dA6`HdML;y&ldVcmiiUMBIuQ@P#OPKf42g@
+zUeEioLH&v{{^>6&i*z9Sr~%LVl>$tyUn|H^H&!k1$S$s4plMwkjJ61FTKy)$j(R`)
+z1b=uJw~6b(;Lv6PXS|>7G9nb{7i7Zw8Bm~f+aZF>?u26mJIVGk-7;`syWLi(?KA-f
+z*iNuD-8KT(M6I)JL(c~sQ(|kfZREY1fCky>=s|G6<5yPj$HoHiXP5^Lv4w$JJr)3u
+zu+`%x;BWsCcz`Vci*&nvs3zK)7}djIHBj8VfDgewe&s;1<A!d~_r3v_J<tPjZ4UoO
+z4-3^rTeG4S2<!pcG>_HDHUXX#l0sk?P^cj!?PS}4;>yPzF)UEq$oRG6jvy8&Ze`4j
+zaR&tU0tM=35SrO$AXRgL-R$qDwY;U_8b{X69^46%Hh+VGQM8>60E)e~-Orx1cE`P7
+zE^P;}89>3SpAy&;M9qz0kqGvv?`#?^oc<9wf<0^Tu4&m=K;R8RG@$_Y@OE%f)3RVc
+zVDJhlnwZcjb0};@2#jQbcO+>-fh+*$tq6f|CtGnNF;N153%d;v30-XgaXoA%Q1Ei}
+zo)WoXknDwCu#|woSim*uxZU9|e!xO+UDj{`8w?a%nwonVT3uk;A}WYIHH%<@F2qhJ
+zVh&zj_}RSSK)aIeaqvghJ%oSRxY!K9or@SC_%^T7fNj#-uxsQ-RBG&$I)>RLH{w2g
+z*(@y!&H<cWX+2HoS@zRJf(j<MM5R1!SQDA)+crr?2hJ|+ljx0!(oF7|b2P_(HrZnW
+zBI{^YP0{VNe*+(h(40Uf1lBXieh)l^Y}Xt^HhbVXWUuCWBzD^NJE+eCk0m$T5eh=f
+zc;J|IZg}X{WVpct&m`+T@Kmx|b3YOoy<r|MtvQ*j+@L(0Ec3wA$*P+BkvklDf-R}J
+z0=dtX`ZOMJku!LZWqv=;7`Y1)wj+^sPX2<Lz7HI~TwLGGB=QWkcKQMNnHI9#fpiEC
+Q*zVv#%=6&EKST2P0SWJ<qyPW_
+
+diff --git a/TMessagesProj/src/main/res/drawable-xxhdpi/intro_tg_plane.webp b/TMessagesProj/src/main/res/drawable-xxhdpi/intro_tg_plane.webp
+index 92ee816bf31d137a095e8211fc237bdbe823abc5..3d9db642e2dc291cc7db25b044c7742bef209b6a 100644
+GIT binary patch
+literal 2336
+zcmV+*3E%coNk&E(2><|BMM6+kP&iBr2><{u^*}ce-^H+P+c5n9>9(^I?1cHBe*<aT
+z;-@>=qz#=5<_+8#EJObU7y`fm0YU*_fUtr+%YwruH#)#WIX^-<o@SU!8+a@!sEAek
+z5YvDvWl{8R0WJejv~9_dZAE0{#j|bOwr$(CZQHhOokaXyRkH&5JR<rpi)|ZAlF}(?
+zcDpe(Z`9s&l>3JN72YuXb-o;M%N>E*8w3x&)!-o5zVLzVO~PlmzPC7FYq=li#HT=P
+z>|Bf9t)<kjR|!p>D#FQ}nG;_D)KsqgRV~c5{I)TMmhQi-JEGe%-`!9I+~}85c{Fzb
+zYA5gPI2KPgGYGcj?x6A9r<F<Y6zB0M_3cFg+c@^=$0VE#v58Z}xBDq3;j5Kf2!a!P
+zPR3<G4djYnPG-ME`el6#?c>GM*sq6gYaRlwKfW-Ue9SgLt>bN+cxq&RqH#g6O@GiV
+zxp&)=;0eyN#hWo;%f{aQm@Q9i7%;>)XN^)mU%p)+IBwFIKEnkNo5kfnFJ;!K<>z%<
+zwM2?=K|jUpxTR6M1FrjXzc88|c`Kwg?Z0InGG~6YNg&)RcbqTx1Zoi<?XG3MsIO7L
+z_KZD7#+*0`Vtc+?dZW%ArGC0xYY^e+Nt|bf^B^{c%Y9nQ{87tKYlqMlo;Nzh{JU>z
+z%9Vt$_D}s3Lm+M5k|emP=P<axAwjrB%9V%8U4Yubhq`MSEMCFTjInD!hReetHew2T
+ztqvHaezI)9HcW9u&mnO(P!qW9C$$V2wS2b*h8FBUdss3jzODfXVa*>(H^s16*wlXz
+z+%U>vci-ne2sTe0htHk7PlEe93dD;LoFBXNLn06I9U;6T6QzEz)bk}$gv0tFgVP~;
+zzA*Zz7MUpJ+to1m%`>IQocJoYcL!YKyHcg1mOnP}8U)vIVzDjry+BTL(}j+LS+@uB
+znfLYkCGiZB%VVd0$mV_?BfyK&QR=%6mzhO4v>(E7xXcX0(hvHDku<(uIRtNcx;&Ya
+zyXS5PT<zOZ<fE2fHbPfHa8<uB(ttaGT;(Qzl&T@P@U}pn^4{_N@>lYdqd~A^6(25_
+znGrlE&xvJbF`$>@AgST|x!V{PzgN2{^x(@CeME#)dTPSOE+T|gzLuxQWo86d$S;gM
+zE;9?b@o(}Aqgl$#ko@D_^7}n5Gb7l(ANq0+?~?Eto$*E_bWgRztTB&+=$>jvIy^2j
+zi*T|$=PEOEPPL;mYWaC>49=-`wBjZp=Ttjdk+wi`Pqm}-N*)68OtqsqcLj1wwIdxv
+zl$p7u+R=@pfSgk8=#El9UDh8EoG8V?&)s%SwWD{2AJz=PCDo38+yLZ~YDX5sm6<uD
+z+OdH9f&5YJ*vOrMoKfvqi5DSwquQ~OheC8pwWEEB^ij7&az(Xc2WLWbM71Lw9+#O#
+zxIlgifig2kR6CZiu!#pCxJ8P>=WctU+A)@OM<6FuJJ#@=`5@Rseu$NsxuV*!vqbt}
+znSc(cb}Zslhz_WB45IX{I?StfY~l(a<EkBtG2W`fxN65L?gp~0+OeD416fw>7>;L<
+zEUR`b=e|HzRXZkQTB{DTsvX-n8KPO$jy+g!)j@E!Je8E0nN;mahn6xkld2v2xE;u<
+zYRC97WgA;baK99NKX;p87n{R;tBw#}u^HA|bwoH!ekdz5v!~i|;ovV<3TRNZ<G~CU
+zLNuh>u^98U>M*6+@niQbK!#L1o*-|9WJa~)3m!E9f}P}t%VlN(UUVqx8;b&(Q0@4G
+zqahkl?N|)!tvVu{Zj%GG>d>y*G0CA?b-1S5QC()HUbW*B(w0E(sCLYpyRBQb<5%ti
+zq*t}$TD*cmvuek)JRG80)sDp&x>biusvQ$$W-h6A43wFzg~1Kgj=6KUm8y2^L84WM
+zU#gv2a!M(eQpRpTRkZs)AfHq_HK&<we@VG&$(?}wQSH<`a@+rS|FIj+J?4;Iy6u3Y
+z&bju%w|^aZq;l0#X6B7*rzB?n_1R1J-e}R(&#LuyJOA+?`v<EiDKm3LwNnc7&-Wd*
+z;ppQVyN$YSWCG~7wGX-LJLWRwIhAYGp-Q!*;L=-XY|uY*aRw^`28yAZV9gU=nQ}p}
+zRfiX<otl}SKVV7!+6r^rIqIgt-5;HJHIl75d{FIlmtNk#f2q#>C}8Z4+w}<^yOW}=
+zIy_MA)XZO<6afbkqfr1j^uv)iBFnbwu&>(5%y+E~Lq6?<u;R7MS-Q;3ylN-$4~GN9
+zq3<Z{`57naGBe|<oy0F~2E$ALFv2<ybFQ-IZktx^)XaA*15xJA!j)Vkb3Y)%s-2qn
+za*(>;A;4)}%C_oIpxP0<eEP)01dckiOVL&xR#iJS^~*EKr+N__QnOT!{?E*es&*2e
+z1^u5lqIno6sZ4#DnN8JB;;Ug1f^?q2N%Y)pi>jT>4}bzqZG;;+Nw(@RsM;y~@k$!j
+zqe%1uXUSF_=2Sa1FKnmdZ;t>QeqX9!s}6Ijouo&m65(LZlC3(7sdh3yhuwr)@@~$y
+z%FGCk6a1Z`ukHh`Dfp|CA(~R{B)(?kTTL}MO%7kI7|@Vvr`B&*4MEjcxbM~?*s4QF
+zwIjvzA*!p$w9~4C;1)T4y$Yf-J;*z?2)61lquNP)2}A&0I9_gvRJQ>VQ0++ZcXj29
+zh%0=>Rj|y=h-xSCJ^Id6h$COwOXXfbHdH&A_ra*|M1`$u6^qwnKntp!!k;e-`p(5c
+ze3i3gtB!$HJD#*Sif|z((N-M>R6Cgu?tj+z;|^RzTXpDH?Nt74ZH;<Xgr%QzQD0_8
+zaFZlo0(9nd;lwussaNeJzFucBK<xkJPVj`NEs(UUb`l>8QL6~2$hPXxuG*<utw;ej
+zSl}w#szbMGr}FRX>ijjrl25q`x9U)>+9~|WqAqmi3!H^pb*NVD6n+H|^%kW{mzil+
+z?PPvZt4uw@t)k}-Bt947oF7-Kf4h*f-1d9E8%S$h-rXs=EiHVrI)r)8eG%U7gs3$x
+zl7BpCt`Do#A9?)oCj_@gpEy%*fzOfMof6z0fBccvVXoco|2IM99?&4Yq2?-N=?(t(
+GbOQi3YMUMa
+
+literal 1256
+zcmV<E1Q+{KNk&HC1ONb6MM6+kP&iD}1ONap^*}ceWvFf2hLQh2-04{(LT%eN3^b+J
+zE0~Igl9RKe=0c`sPtJkO36v#n=ra2Z#E+v#LF0jKBT11`CVvyVTEM-%E_bkT+sM(X
+zbC_=T;tM1<lH^E|{!-iW>rN8+ya=-Z(ENjlBbdoV6G<e21PhYgwhiIu@(jQ&kw6kG
+z-(%7I{;z9fp=VJwQzp2wfM@$#1TXYUY7c~OWNy8{7xO~=S&Y~_k&BA+Z0`k6JBXb5
+z5d4Gxr~{Retxn{Wb48`-5ygM&*On{v>*WOf7P&zG+=6UvqT%%$%PsoH#R<-<bqi<K
+zA0U)hUu=ZXMMutS>UuNpfKl}&Am@=2BjyQGLo@1wNWv2&3FkX<qEKAl*M$l0TYqrD
+zr26ND30`cxxJ*aR`J$P8FDQ~HC|Dw##&-sa;=6<o;=2XL@LdBk_zn`tcVt!^-<erq
+ze1~Qw@!gu0!*^{~c;6!0<tw>w{qg@nJ-(9rre9TaY4Mf&Y#~4XIofVG_1QxIJox(-
+zU!l(y{P$6iTYRkwge<lB)-Z7(#O@zIW0SAEfso?AK2+0Z${XX8``2G@6C_}J`pcnE
+zP7>Ah9O=9o+B1al1#C8${W}_r;>*i|s<><XIWcE1sK6wc8+wLZ()z$z`qog)MzW*s
+zn~Y3Rn#m4>am3arfj3Ct3wdmN;yf4*YiJ$Jz6y#~*Li?+Zo~0NSh_w0fuYce`8vbe
+zEQZ23S}K}6{jY}!KQ2w^9+TCl(Dl7c_UAEy$uMlrvb5FFFxOhIvDN4Q$wQ!>z1_Gv
+z943)^y9Higae4%h&hN#a5A!XF9J|;@JuAVcmksF}D_{^Nkwah!Y)Fn$W1CwSXen)h
+zE2wK=JmFsCJm)^p<+vwMg48Us{j8JTPs*@`T?Q*q(*P-zFc2C60&k)Fl9Zk9$Qa%S
+zqy63livGxBP1&Csjysc-7qA^z(QKvL#{l@P!$M^?i?!Gl{p0Sz9<=x)^I*0(0G}8A
+zZ@rLf`M|rHt-S7J9j_nR54@3el3-*%kZQjfZ?9i+>15cDT7vQ6N%i#5h}sG3%R@CW
+zgWX@L#-4fKd)Z3x%^pI#*dj!moCQg{*s_p+zGW*R#cU23O<0>o>&CfFfcNpZ-EGOe
+zC@`Fpw)*NR{aTc%8j&V$@z<Ym9O%T=J?O6kj0$1x&*{@o*a7$@KXtnid1A<1Fn==)
+zZ-%*>p+P2)yK2s*n*Q2*EqU9VOHq^#wp=&w)X}$k^Yg|*9-nNvZ`!=0uOLN{lPqhK
+zV{e_Z8`fE7xjDE2$En@il!41EPrhiFl{I!*M!BmewMN&c{T#YnkfTMG2Wz=Vi+}M=
+zmeon4r>^+sc!6asa=c|Oa(WzmF_~`lN*)~tA53z<rH6T}Wk7Oh9GsAxX?ZZIITsd}
+zftD%Bahm6l_iWOJW?5z>CpBdpOiJQCU&xj?_@YKk3cZsP9if?-oDc`6Ci~;y*krq9
+zaI#l3I@uZrhbJ2~)02Ig`N=NL1IQlDgUCboeMb$?98B^lI~wGHkB@1y)^qmk$d!*5
+zBi03k%MqnKG`jQLdDXU4Q7dj2B^Euu){%7E_F{eN-NjB_luf=mm=3<f*-^R}%F`vM
+S4pjfSFJ@KY&wKwHmjM6{$bYv0
+
 diff --git a/TMessagesProj/src/main/res/drawable/icon_2_background.xml b/TMessagesProj/src/main/res/drawable/icon_2_background.xml
 index 279e659..4bfacf1 100644
 --- a/TMessagesProj/src/main/res/drawable/icon_2_background.xml
@@ -29128,7 +29538,7 @@ z9B)dR%`TL5_Ax;lo3gqvR0$EG<B;jKy-hm%-*5K6B}Q#uq;Cg=rF4>e|K2b&f*IBr
 H+==@KB|o+j
 
 diff --git a/TMessagesProj/src/main/res/values-ar/strings.xml b/TMessagesProj/src/main/res/values-ar/strings.xml
-index 8b87004..2a6a5cc 100644
+index 8b87004..e723a1a 100644
 --- a/TMessagesProj/src/main/res/values-ar/strings.xml
 +++ b/TMessagesProj/src/main/res/values-ar/strings.xml
 @@ -1,7 +1,7 @@
@@ -29141,6 +29551,23 @@ index 8b87004..2a6a5cc 100644
      <string name="LanguageName">العربية</string>
      <string name="English">الإنجليزية</string>
      <string name="LanguageNameInEnglish">Arabic</string>
+@@ -1191,13 +1191,14 @@
+     <string name="TosUpdateDecline">للأسف، لا توجد خيارات أخرى. على عكس التطبيقات الأخرى؛ لا تستخدم تيليجرام بيانات المستخدمين لاستهدافهم بالإعلانات أو لأغراض تجارية أخرى. يخزن تيليجرام فقط المعلومات التي يحتاجها للعمل كخدمة سحابية غنية بالميزات. يمكنك ضبط كيفية استخدام بياناتك في إعدادات الخصوصية والأمان.\n\nإذا لم تكن مرتاحًا لاحتياجات تيليجرام المتواضعة؛ لن نتمكن من تزويدك بهذه الخدمة.</string>
+     <string name="TosDeclineDeleteAccount">تحذير، سيؤدي هذا إلى حذف حسابك في تيليجرام بشكل نهائي بالإضافة لجميع البيانات التي تخزنها في سحابة تيليجرام.\n\nهام: يمكنك الإلغاء الآن وتصدير بياناتك قبل حذف حسابك عوضًا عن خسارتها كلها. (للقيام بذلك، افتح النسخة الأخيرة من تيليجرام لسطح المكتب وتوجه إلى الإعدادات &gt; إعدادات متقدمة &gt; تصدير بيانات تيليجرام).</string>
+     <!--Intro view-->
+-    <string name="Page1Title">تيليجرام</string>
++    <string name="Page1Title">BlackVeil</string>
+     <string name="Page2Title">سريع</string>
+     <string name="Page3Title">مجاني</string>
+     <string name="Page4Title">آمن</string>
+     <string name="Page5Title">قوي</string>
+     <string name="Page6Title">تخزين سحابي</string>
+-    <string name="Page1Message">تطبيق المراسلة **الأسرعُ** عالميًّا.\nإنه **مجانيٌّ** و**آمنٌ** كذلك.</string>
++    <string name="Page1Message">**fast** and **private**.
++No ads. No tracking. No noise.</string>
+     <string name="Page2Message">**تيليجرام** يوصل الرسائل\nأسرع من أي تطبيق آخر.</string>
+     <string name="Page3Message">**تيليجرام** يقدم تخزينًا سحابيًا مجانيًا\nغير محدود للمحادثات والوسائط.</string>
+     <string name="Page4Message">يحمي **تيليجرام** رسائلك\nمن هجمات المخترقين.</string>
 diff --git a/TMessagesProj/src/main/res/values-de/strings.xml b/TMessagesProj/src/main/res/values-de/strings.xml
 index 9054784..448f429 100644
 --- a/TMessagesProj/src/main/res/values-de/strings.xml
@@ -29254,7 +29681,7 @@ index d468344..8ff6e6c 100644
      <string name="English">Англійська</string>
      <string name="LanguageNameInEnglish">Ukrainian</string>
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
-index da8c1b7..03d1cc0 100644
+index da8c1b7..a1e17ab 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
 +++ b/TMessagesProj/src/main/res/values/strings.xml
 @@ -1,7 +1,7 @@
@@ -29267,6 +29694,23 @@ index da8c1b7..03d1cc0 100644
      <string name="LanguageName">English</string>
      <string name="English">English</string>
      <string name="LanguageNameInEnglish">English</string>
+@@ -4223,13 +4223,14 @@
+     <string name="ViewMessageStatistic">Message Statistic</string>
+     <string name="ViewMessage">Open Message</string>
+     <!--Intro view-->
+-    <string name="Page1Title">Telegram</string>
++    <string name="Page1Title">BlackVeil</string>
+     <string name="Page2Title">Fast</string>
+     <string name="Page3Title">Free</string>
+     <string name="Page4Title">Secure</string>
+     <string name="Page5Title">Powerful</string>
+     <string name="Page6Title">Cloud-Based</string>
+-    <string name="Page1Message">The world\'s **fastest** messaging app.\nIt is **free** and **secure**.</string>
++    <string name="Page1Message">**fast** and **private**.
++No ads. No tracking. No noise.</string>
+     <string name="Page2Message">**Telegram** delivers messages faster than\nany other application.</string>
+     <string name="Page3Message">**Telegram** provides free unlimited cloud storage for chats and media.</string>
+     <string name="Page4Message">**Telegram** keeps your messages safe\nfrom hacker attacks.</string>
 diff --git a/TMessagesProj_AppStandalone/build.gradle b/TMessagesProj_AppStandalone/build.gradle
 index 1d54701..3f3390f 100644
 --- a/TMessagesProj_AppStandalone/build.gradle
