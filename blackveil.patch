@@ -4574,10 +4574,18 @@ index 3abf799..5300ab1 100644
          if (user == null) {
              return false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-index 9a79225..a8b808f 100644
+index 9a79225..f2b1489 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-@@ -3737,7 +3737,7 @@ public class Theme {
+@@ -79,6 +79,7 @@ import org.json.JSONObject;
+ import org.telegram.messenger.AndroidUtilities;
+ import org.telegram.messenger.ApplicationLoader;
+ import org.telegram.messenger.Bitmaps;
++import org.telegram.messenger.BlackVeil;
+ import org.telegram.messenger.BuildVars;
+ import org.telegram.messenger.FileLoader;
+ import org.telegram.messenger.FileLog;
+@@ -3737,7 +3738,7 @@ public class Theme {
                  );
          sortAccents(themeInfo);
          themes.add(themeInfo);
@@ -4586,7 +4594,7 @@ index 9a79225..a8b808f 100644
  
          themeInfo = new ThemeInfo();
          themeInfo.name = "Arctic Blue";
-@@ -3790,9 +3790,9 @@ public class Theme {
+@@ -3790,9 +3791,9 @@ public class Theme {
          themeInfo = new ThemeInfo();
          themeInfo.name = "Night";
          themeInfo.assetName = "night.attheme";
@@ -4599,7 +4607,7 @@ index 9a79225..a8b808f 100644
          themeInfo.sortIndex = 4;
          themeInfo.setAccentColorOptions(
                  new int[]    {                    0xFF6ABE3F,                    0xFF8D78E3,                    0xFFDE5E7E,                    0xFF5977E8,                    0xFFDBC11A,                    0xff3e88f7,                    0xff4ab5d3,                    0xff4ab841,                    0xffd95576,                    0xffe27d2b,                    0xff936cda,                    0xffd04336,                    0xffe8ae1c,                    0xff7988a3 },
-@@ -3809,7 +3809,7 @@ public class Theme {
+@@ -3809,7 +3810,7 @@ public class Theme {
                  );
          sortAccents(themeInfo);
          themes.add(themeInfo);
@@ -4608,7 +4616,7 @@ index 9a79225..a8b808f 100644
  
          String themesString = themeConfig.getString("themes2", null);
  
-@@ -6224,6 +6224,9 @@ public class Theme {
+@@ -6224,6 +6225,9 @@ public class Theme {
      }
  
      public static ThemeInfo getCurrentTheme() {
@@ -4618,7 +4626,7 @@ index 9a79225..a8b808f 100644
          return currentDayTheme != null ? currentDayTheme : defaultTheme;
      }
  
-@@ -6232,6 +6235,9 @@ public class Theme {
+@@ -6232,6 +6236,9 @@ public class Theme {
      }
  
      public static boolean isCurrentThemeNight() {
