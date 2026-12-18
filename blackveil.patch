@@ -4730,7 +4730,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..e64d1be 100644
+index 9f8f097..9c32bf5 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -142,7 +142,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
@@ -4738,7 +4738,7 @@ index 9f8f097..e64d1be 100644
          };
          messages = new String[]{
 -                LocaleController.getString(R.string.Page1Message),
-+                "fast and private.\nNo ads. No tracking. No noise.",
++                "Privacy isn't a setting. It's the point.\nNo logs. No traces. No exceptions.",
                  LocaleController.getString(R.string.Page2Message),
                  LocaleController.getString(R.string.Page3Message),
                  LocaleController.getString(R.string.Page5Message),
@@ -30469,7 +30469,7 @@ index acec6de..afbed47 100644
          <item name="android:colorControlActivated">#808080</item>
          <item name="android:textColorHighlight">#60808080</item>
 diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
-index da8c1b7..a1e17ab 100644
+index da8c1b7..36175e6 100644
 --- a/TMessagesProj/src/main/res/values/strings.xml
 +++ b/TMessagesProj/src/main/res/values/strings.xml
 @@ -1,7 +1,7 @@
@@ -30494,8 +30494,8 @@ index da8c1b7..a1e17ab 100644
      <string name="Page5Title">Powerful</string>
      <string name="Page6Title">Cloud-Based</string>
 -    <string name="Page1Message">The world\'s **fastest** messaging app.\nIt is **free** and **secure**.</string>
-+    <string name="Page1Message">**fast** and **private**.
-+No ads. No tracking. No noise.</string>
++    <string name="Page1Message">Privacy isn\'t a setting. It\'s the point.
++No logs. No traces. No exceptions.</string>
      <string name="Page2Message">**Telegram** delivers messages faster than\nany other application.</string>
      <string name="Page3Message">**Telegram** provides free unlimited cloud storage for chats and media.</string>
      <string name="Page4Message">**Telegram** keeps your messages safe\nfrom hacker attacks.</string>
