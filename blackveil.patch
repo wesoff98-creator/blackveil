@@ -4574,17 +4574,17 @@ index 3abf799..5300ab1 100644
          if (user == null) {
              return false;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-index 9a79225..f2b1489 100644
+index 9a79225..b93e2cf 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/Theme.java
-@@ -79,6 +79,7 @@ import org.json.JSONObject;
+@@ -76,6 +76,7 @@ import androidx.core.math.MathUtils;
+ 
+ import org.json.JSONArray;
+ import org.json.JSONObject;
++import org.telegram.messenger.BlackVeil;
  import org.telegram.messenger.AndroidUtilities;
  import org.telegram.messenger.ApplicationLoader;
  import org.telegram.messenger.Bitmaps;
-+import org.telegram.messenger.BlackVeil;
- import org.telegram.messenger.BuildVars;
- import org.telegram.messenger.FileLoader;
- import org.telegram.messenger.FileLog;
 @@ -3737,7 +3738,7 @@ public class Theme {
                  );
          sortAccents(themeInfo);
@@ -4616,7 +4616,29 @@ index 9a79225..f2b1489 100644
  
          String themesString = themeConfig.getString("themes2", null);
  
-@@ -6224,6 +6225,9 @@ public class Theme {
+@@ -5434,6 +5435,10 @@ public class Theme {
+         if (themeInfo == null) {
+             return;
+         }
++        if (BlackVeil.forceDark && currentNightTheme != null && themeInfo != currentNightTheme) {
++            themeInfo = currentNightTheme;
++            save = false;
++        }
+         applyThemeGeneration++;
+         ThemeEditorView editorView = ThemeEditorView.getInstance();
+         if (editorView != null) {
+@@ -5556,6 +5561,10 @@ public class Theme {
+     }
+ 
+     private static void applyThemeInBackground(ThemeInfo themeInfo, boolean save, boolean removeWallpaperOverride, final boolean nightTheme, Runnable onDone) {
++        if (BlackVeil.forceDark && currentNightTheme != null && themeInfo != currentNightTheme) {
++            themeInfo = currentNightTheme;
++            save = false;
++        }
+         if (themeInfo == null) {
+             if (onDone != null) {
+                 onDone.run();
+@@ -6224,6 +6233,9 @@ public class Theme {
      }
  
      public static ThemeInfo getCurrentTheme() {
@@ -4626,7 +4648,7 @@ index 9a79225..f2b1489 100644
          return currentDayTheme != null ? currentDayTheme : defaultTheme;
      }
  
-@@ -6232,6 +6236,9 @@ public class Theme {
+@@ -6232,6 +6244,9 @@ public class Theme {
      }
  
      public static boolean isCurrentThemeNight() {
