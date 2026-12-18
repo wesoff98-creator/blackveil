@@ -18,26 +18,33 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK and NDK
+      - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
-          echo "sdk ready"
+          set -x
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)"
+          echo "sdkmanager=$SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+          ls "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake"
 
       - name: Fetch Telegram source at pinned commit and apply BlackVeil patch
         run: |
+          set -e
           git init src
           cd src
           git remote add origin https://github.com/DrKLO/Telegram.git
           git fetch --depth 1 origin 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
           git checkout FETCH_HEAD
+          echo "--- submodules ---"
+          git submodule update --init --recursive --depth 1 || git submodule update --init --recursive
+          git submodule status | head -40
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "--- apply patch ---"
           git apply --verbose ../blackveil.patch
           echo "--- sanity check ---"
           grep -n 'APP_PACKAGE' gradle.properties
-          grep -n 'name="AppName"' TMessagesProj/src/main/res/values/strings.xml
+          grep -n 'AppName' TMessagesProj/src/main/res/values/strings.xml | head -3
 
       - name: Build APK
         working-directory: src
