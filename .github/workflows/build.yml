@@ -46,6 +46,25 @@ jobs:
           grep -n 'APP_PACKAGE' gradle.properties
           grep -n 'AppName' TMessagesProj/src/main/res/values/strings.xml | head -3
 
+      - name: Point google-services at the BlackVeil package
+        run: |
+          python3 - <<'PY'
+          import copy, json
+          targets = ['src/TMessagesProj_AppStandalone/google-services.json',
+                     'src/TMessagesProj/google-services.json']
+          for p in targets:
+              d = json.load(open(p))
+              names = [c['client_info']['android_client_info']['package_name'] for c in d['client']]
+              if 'com.blackveil.messenger' not in names:
+                  c = copy.deepcopy(d['client'][0])
+                  c['client_info']['android_client_info']['package_name'] = 'com.blackveil.messenger'
+                  d['client'].append(c)
+                  with open(p, 'w') as f:
+                      json.dump(d, f, indent=2)
+              d = json.load(open(p))
+              print(p, [c['client_info']['android_client_info']['package_name'] for c in d['client']])
+          PY
+
       - name: Build APK
         working-directory: src
         run: |
