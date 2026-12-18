@@ -8144,7 +8144,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..b279507 100644
+index 9f8f097..eda62bc 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -20,6 +20,7 @@ import android.content.SharedPreferences;
@@ -8264,6 +8264,22 @@ index 9f8f097..b279507 100644
      }
  
      private int glTexturesColor;
+@@ -1023,7 +1044,14 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+                 lastLogoColor = logoColor;
+                 logoDrawable.setColorFilter(logoColor, PorterDuff.Mode.MULTIPLY);
+             }
+-            fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
++            {
++                android.graphics.drawable.Drawable bvBg2 = org.telegram.messenger.BlackVeil.getBackground(fragmentView.getContext());
++                if (bvBg2 != null) {
++                    fragmentView.setBackground(bvBg2);
++                } else {
++                    fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
++                }
++            }
+             if (switchLanguageTextView != null) {
+                 switchLanguageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+             }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 index 52638cf..6014322 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
