@@ -4366,10 +4366,10 @@ index 68ccd88..87a11c7 100644
 +telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
 new file mode 100644
-index 0000000..e15e8a4
+index 0000000..d6cd4c1
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,70 @@
 +package org.telegram.messenger;
 +
 +import android.content.Context;
@@ -4393,6 +4393,15 @@ index 0000000..e15e8a4
 +
 +    /** Do not request or render sponsored messages. */
 +    public static boolean noSponsored = true;
++
++    /** Allow screenshots in secret chats and of self-destructing media. */
++    public static boolean freeScreenshots = true;
++
++    /** Do not tell the other side that a screenshot was taken. */
++    public static boolean noScreenshotNotice = true;
++
++    /** Keep self-destructing media after its timer runs out. */
++    public static boolean keepExpiringMedia = true;
 +
 +    /** Treat this client as Premium for client-side gated features (not server limits). */
 +    public static boolean premiumUnlock = true;
@@ -4431,6 +4440,38 @@ index 0000000..e15e8a4
 +        return backgroundDrawable;
 +    }
 +}
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java b/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
+index 9b56bbf..ac4bc94 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
+@@ -64,6 +64,11 @@ public class FlagSecureReason {
+             return;
+         }
+ 
++        if (BlackVeil.freeScreenshots) {
++            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
++            return;
++        }
++
+         if (isSecuredNow(window)) {
+             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+             AndroidUtilities.logFlagSecure();
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+index e7805d3..6fa5bd5 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java
+@@ -1842,9 +1842,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
+         }
+         if (send) {
+             if (lastSecretChat != null) {
+-                SecretChatHelper.getInstance(lastChatAccount).sendScreenshotMessage(lastSecretChat, lastChatVisibleMessages, null);
++                if (!BlackVeil.noScreenshotNotice) SecretChatHelper.getInstance(lastChatAccount).sendScreenshotMessage(lastSecretChat, lastChatVisibleMessages, null);
+             } else {
+-                SendMessagesHelper.getInstance(lastChatAccount).sendScreenshotMessage(lastUser, lastMessageId, null);
++                if (!BlackVeil.noScreenshotNotice) SendMessagesHelper.getInstance(lastChatAccount).sendScreenshotMessage(lastUser, lastMessageId, null);
+             }
+         }
+     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 5e8a3a7..f194d09 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
