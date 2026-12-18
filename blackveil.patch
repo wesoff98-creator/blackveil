@@ -4366,11 +4366,18 @@ index 68ccd88..87a11c7 100644
 +telegram_color_text=-1634288
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
 new file mode 100644
-index 0000000..736b2dc
+index 0000000..e15e8a4
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/BlackVeil.java
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,61 @@
 +package org.telegram.messenger;
++
++import android.content.Context;
++import android.graphics.Bitmap;
++import android.graphics.BitmapFactory;
++import android.graphics.drawable.BitmapDrawable;
++import android.graphics.drawable.Drawable;
++import android.view.Gravity;
 +
 +/**
 + * BlackVeil build flags.
@@ -4389,6 +4396,40 @@ index 0000000..736b2dc
 +
 +    /** Treat this client as Premium for client-side gated features (not server limits). */
 +    public static boolean premiumUnlock = true;
++
++    private static BitmapDrawable backgroundDrawable;
++
++    /**
++     * One cached, downscaled background for the whole app. Decoding per LaunchActivity
++     * creation leaked a full-size bitmap on every recreate and eventually crashed the app.
++     */
++    public static synchronized Drawable getBackground(Context context) {
++        if (backgroundDrawable != null) {
++            return backgroundDrawable;
++        }
++        try {
++            BitmapFactory.Options bounds = new BitmapFactory.Options();
++            bounds.inJustDecodeBounds = true;
++            BitmapFactory.decodeStream(context.getAssets().open("blackveil_bg.jpg"), null, bounds);
++            int sample = 1;
++            int maxW = Math.max(720, context.getResources().getDisplayMetrics().widthPixels);
++            while (bounds.outWidth / (sample * 2) >= maxW) {
++                sample *= 2;
++            }
++            BitmapFactory.Options opts = new BitmapFactory.Options();
++            opts.inSampleSize = sample;
++            opts.inPreferredConfig = Bitmap.Config.RGB_565;
++            Bitmap bmp = BitmapFactory.decodeStream(context.getAssets().open("blackveil_bg.jpg"), null, opts);
++            if (bmp == null) {
++                return null;
++            }
++            backgroundDrawable = new BitmapDrawable(context.getResources(), bmp);
++            backgroundDrawable.setGravity(Gravity.FILL);
++        } catch (Throwable ignore) {
++            return null;
++        }
++        return backgroundDrawable;
++    }
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
 index 5e8a3a7..f194d09 100644
@@ -4533,19 +4574,17 @@ index 9a79225..56defc7 100644
          String themesString = themeConfig.getString("themes2", null);
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 52638cf..1515933 100644
+index 52638cf..1fc8afd 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -469,6 +469,15 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -469,6 +469,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
          frameLayout.setClipToPadding(false);
          frameLayout.setClipChildren(false);
          setContentView(frameLayout);
 +        try {
-+            android.graphics.Bitmap bvBmp = android.graphics.BitmapFactory.decodeStream(getAssets().open("blackveil_bg.jpg"));
-+            if (bvBmp != null) {
-+                android.graphics.drawable.BitmapDrawable bvBd = new android.graphics.drawable.BitmapDrawable(getResources(), bvBmp);
-+                bvBd.setGravity(android.view.Gravity.FILL);
-+                frameLayout.setBackground(bvBd);
++            android.graphics.drawable.Drawable bvBg = org.telegram.messenger.BlackVeil.getBackground(this);
++            if (bvBg != null) {
++                frameLayout.setBackground(bvBg);
 +            }
 +        } catch (Throwable ignore) {
 +        }
