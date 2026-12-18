@@ -4730,10 +4730,10 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..9c32bf5 100644
+index 9f8f097..acfdbea 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-@@ -142,7 +142,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -142,13 +142,19 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                  LocaleController.getString(R.string.Page6Title)
          };
          messages = new String[]{
@@ -4742,7 +4742,19 @@ index 9f8f097..9c32bf5 100644
                  LocaleController.getString(R.string.Page2Message),
                  LocaleController.getString(R.string.Page3Message),
                  LocaleController.getString(R.string.Page5Message),
-@@ -156,7 +156,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+                 LocaleController.getString(R.string.Page4Message),
+                 LocaleController.getString(R.string.Page6Message)
+         };
++        // the downloaded language pack still says Telegram; never let it reach the screen
++        for (int i = 1; i < messages.length; i++) {
++            if (messages[i] != null) {
++                messages[i] = messages[i].replace("Telegram", "BlackVeil").replace("telegram", "BlackVeil");
++            }
++        }
+         return true;
+     }
+ 
+@@ -156,7 +162,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
      public View createView(Context context) {
          logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo).mutate();
          logoDrawable.setBounds(0, dp(8.666f), dp(115), dp(35));
@@ -4751,7 +4763,7 @@ index 9f8f097..9c32bf5 100644
          ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
          titles[0] = ssb;
  
-@@ -966,6 +966,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -966,6 +972,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
          startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
          logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
          fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
