@@ -1,0 +1,61 @@
+name: Build BlackVeil APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout this repo (holds blackveil.patch)
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK and NDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+          echo "sdk ready"
+
+      - name: Fetch Telegram source at pinned commit and apply BlackVeil patch
+        run: |
+          git init src
+          cd src
+          git remote add origin https://github.com/DrKLO/Telegram.git
+          git fetch --depth 1 origin 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+          git checkout FETCH_HEAD
+          git apply --verbose ../blackveil.patch
+          echo "--- sanity check ---"
+          grep -n 'APP_PACKAGE' gradle.properties
+          grep -n 'name="AppName"' TMessagesProj/src/main/res/values/strings.xml
+
+      - name: Build APK
+        working-directory: src
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_AppStandalone:assembleAfatStandalone --no-daemon --stacktrace
+
+      - name: Collect APK
+        working-directory: src
+        run: |
+          mkdir -p out
+          find TMessagesProj_AppStandalone/build/outputs -name '*.apk' -exec cp {} out/BlackVeil.apk \;
+          ls -la out
+          sha256sum out/BlackVeil.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlackVeil-APK
+          path: src/out/BlackVeil.apk
+          if-no-files-found: error
