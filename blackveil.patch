@@ -8144,7 +8144,7 @@ index 7395249..504f29b 100644
  
      private static SparseArray<String> colorKeysMap;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
-index 9f8f097..ae31681 100644
+index 9f8f097..b279507 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/IntroActivity.java
 @@ -20,6 +20,7 @@ import android.content.SharedPreferences;
@@ -8185,13 +8185,29 @@ index 9f8f097..ae31681 100644
          ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
          titles[0] = ssb;
  
-@@ -792,14 +799,27 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -660,13 +667,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+         private long lastDrawFrame;
+ 
+         private final GenericProvider<Void, Bitmap> telegramMaskProvider = v -> {
+-            int size = dp(ICON_HEIGHT_DP);
+-            Bitmap bm = Bitmap.createBitmap(dp(ICON_WIDTH_DP), size, Bitmap.Config.ARGB_8888);
+-            Canvas c = new Canvas(bm);
+-            c.drawColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+-            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+-            c.drawCircle(bm.getWidth() / 2f, bm.getHeight() / 2f, size / 2f, paint);
++            // BlackVeil: the white disc with a cut-out circle is Telegram's; we draw only the mark.
++            Bitmap bm = Bitmap.createBitmap(dp(ICON_WIDTH_DP), dp(ICON_HEIGHT_DP), Bitmap.Config.ARGB_8888);
+             return bm;
+         };
+ 
+@@ -792,14 +794,27 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
              loadTexture(R.drawable.intro_powerful_star, 18);
              loadTexture(R.drawable.intro_private_door, 19);
              loadTexture(R.drawable.intro_private_screw, 20);
 -            loadTexture(R.drawable.intro_tg_plane, 21);
 +            loadTexture(v -> {
-+                Context bvContext = getContext();
++                Context bvContext = IntroActivity.this.getContext();
 +                if (bvContext == null && fragmentView != null) {
 +                    bvContext = fragmentView.getContext();
 +                }
@@ -8217,7 +8233,7 @@ index 9f8f097..ae31681 100644
                  return bm;
              }, 22);
              loadTexture(telegramMaskProvider, 23);
-@@ -966,6 +986,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -966,6 +981,12 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
          startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
          logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
          fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
@@ -8230,7 +8246,7 @@ index 9f8f097..ae31681 100644
          switchLanguageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
          startMessagingButton.setTextColor(Theme.getColor(Theme.key_featuredStickers_buttonText));
          startMessagingButton.setBackground(Theme.createSimpleSelectorRoundRectDrawable(dp(24), Color.TRANSPARENT, Theme.getColor(Theme.key_featuredStickers_addButtonPressed)));
-@@ -981,7 +1007,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -981,7 +1002,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                      eglThread.loadTexture(eglThread.telegramMaskProvider, 23, true);
                      eglThread.updateTelegramTextures();
  
@@ -8239,7 +8255,7 @@ index 9f8f097..ae31681 100644
                  });
              }
              for (int i = 0; i < viewPager.getChildCount(); i++) {
-@@ -991,7 +1017,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
+@@ -991,7 +1012,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                  TextView messageTextView = ch.findViewWithTag(pagerMessageTag);
                  messageTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
              }
